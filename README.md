@@ -1,243 +1,270 @@
-# EvideM - Clinical Evidence Extraction Engine
+# EvideM — Motor de Extracción de Evidencia Clínica (ES)
 
-A robust, modular, and scalable engine for extracting structured clinical evidence from Spanish medical texts, designed for healthcare audit and risk management in Colombia.
+Estado: Alpha v0.1.0 · Licencia: MIT · Python ≥ 3.9 · Plataforma: On‑prem/CPU (GPU opcional)
 
-## Overview
+A continuación se presenta un README ejecutivo‑técnico, orientado a equipos técnicos y gerenciales. Equilibra ambición con transparencia del estado actual, e incluye instrucciones reales de instalación/uso y enlaces del repositorio.
 
-EvideM transforms clinical histories (native, scanned, and handwritten OCR-processed) into structured and explainable evidence including:
-- Medications (with ATC codes)
-- Diagnoses (ICD-10, SNOMED CT)
-- Laboratory results (LOINC)
-- Procedures
-- Temporal relationships
-- Clinical encounters
 
-## Key Features
+## Resumen ejecutivo
 
-- **Hybrid Extraction**: Combines rule-based (regex) precision with NLP model coverage
-- **Spanish Clinical NLP**: Integrates pre-trained Spanish biomedical models
-- **Temporal Intelligence (planned)**: Temporal expressions via HF model; full date normalization pending
-- **Clinical Validation**: Disease and gender-specific validation rules
-- **Full Traceability**: Every extraction includes source evidence with spans
-- **Modular Architecture**: Easy to extend and maintain
+- Qué es: EvideM es un motor modular para extraer evidencia clínica estructurada a partir de textos médicos en español (nativas, escaneadas con OCR y manuscritas OCRizadas), con foco en auditoría en salud y gestión de riesgo (contexto Colombia).
+- Valor: Convierte historias clínicas en datos confiables y trazables (medicamentos, diagnósticos, laboratorios, procedimientos, relaciones temporales) enlazados a terminologías estándar (ATC, ICD‑10, LOINC, SNOMED) para acelerar auditorías, reducir glosas y fortalecer calidad asistencial.
+- Madurez (Fase 1 ~97%): extracción híbrida (reglas + modelos), normalización semántica unificada, validadores clínicos iniciales, manejo temporal MVP+, pipeline end‑to‑end y ejecución batch. Pendientes clave: conversiones de unidades específicas por analito, ampliar cobertura dx/proc, afinamiento de validadores y TLINKs.
 
-## Quick Start
 
-### Installation
+## Tabla de contenidos
+
+- Instalación rápida
+- Uso básico (código y CLI)
+- Capacidades clave y estado actual
+- Roadmap (6–9 meses)
+- Arquitectura y fundamentos
+- Modelos utilizados
+- Rendimiento y escalabilidad
+- Calidad, pruebas y cobertura
+- Configuración por institución (JSON)
+- Integración y operación (Batch, Librería, API on‑prem)
+- KPIs de éxito
+- Gobierno, seguridad y privacidad
+- Riesgos y mitigaciones
+- Benchmarks
+- Contribuir y enlaces
+- Licencia
+
+
+## Instalación rápida
 
 ```bash
-# Clone the repository
+# Clonar el repositorio
 git clone https://github.com/evidem/clinical-extractor.git
 cd clinical-extractor
 
-# Create virtual environment
+# Crear entorno virtual
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate  # En Windows: venv\Scripts\activate
 
-# Install dependencies
+# Instalar dependencias
 pip install -r requirements.txt
 
-# Install in development mode
+# Instalar el paquete en modo desarrollo
 pip install -e .
 ```
 
-### Basic Usage
+Notas:
+- Requiere Python 3.9+.
+- Los modelos HF se descargan bajo demanda y pueden cachearse en `models/cache/`.
+
+
+## Uso básico (código)
 
 ```python
 from datetime import date
 from src.extractors.preprocessor import ClinicalPreprocessor
 from src.extractors.hybrid_extractor import HybridExtractor
 
-# Initialize components
+# Inicializar componentes
 pre = ClinicalPreprocessor()
 hybrid = HybridExtractor()
 
-# Process a clinical document (demo text)
+# Texto clínico de ejemplo
 text = "Paciente con Metformina 850 mg VO cada 12 horas. Omeprazol 20 mg oral por 14 días."
 pre_out = pre.process(text)
 
-# Optionally use detected sections; here we use full cleaned text
+# Usar el texto limpio (o secciones si se desea)
 cleaned = pre_out["cleaned_text"]
 
-# Extract clinical events (medications via hybrid)
+# Extraer eventos clínicos (medicamentos vía motor híbrido)
 med_candidates = hybrid.extract_medications(cleaned)
 
 for c in med_candidates:
-    print("Kind:", c.kind)
-    print("Drug:", c.attributes.get("drug"))
-    print("Dose:", c.attributes.get("dose_value"), c.attributes.get("dose_unit"))
-    print("Route:", c.attributes.get("route"))
-    print("Frequency:", c.attributes.get("frequency_normalized"))
-    print("Confidence:", c.confidence)
+    print("Tipo:", c.kind)
+    print("Fármaco:", c.attributes.get("drug"))
+    print("Dosis:", c.attributes.get("dose_value"), c.attributes.get("dose_unit"))
+    print("Vía:", c.attributes.get("route"))
+    print("Frecuencia:", c.attributes.get("frequency_normalized"))
+    print("Confianza:", c.confidence)
     print()
 ```
 
-## CLI (Batch extraction)
 
-Process a folder of .txt notes end-to-end (medications + labs), with optional ATC/LOINC catalogs:
+## CLI (Batch de notas)
+
+Proceso de carpeta con notas .txt, fin a fin (medicamentos + labs), con catálogos opcionales:
 
 ```bash
-# Ensure CPU for local runs
+# Forzar CPU para corridas locales
 export MODEL_DEVICE=cpu
 
-# Run batch extraction (outputs one JSON per input note)
+# Ejecutar extracción batch (genera un JSON por nota)
 python scripts/extract_folder.py \
-  --input ./notes \
+  --input ./samples/notes_sprintA \
   --output ./out \
   --atc ./catalogs/atc.json \
   --loinc ./catalogs/loinc.json
 ```
 
-Notes:
-- ATC/LOINC catalogs are optional; include them to enable normalization.
-- Sentence-level exclusions are enabled by default via EXCLUSION_SETTINGS.
+Notas:
+- ATC/LOINC son opcionales; inclúyalos para habilitar normalización.
+- Exclusiones a nivel de oración están activadas por defecto (EXCLUSION_SETTINGS).
 
-## Examples
-
-A minimal example demonstrating preprocessing + hybrid extraction (meds + labs) with normalization, units, temporal attachment, and validator pass is available at:
-
-- `scripts/demo_pipeline.py`
-
-Run the example on CPU:
+Ejemplo de demo fin a fin en CPU:
 
 ```bash
 export MODEL_DEVICE=cpu
-PYTHONPATH=. python scripts/demo_pipeline.py
-```
-
-## Demo
-
-A small CPU-only demo pipeline is provided:
-
-```bash
 PYTHONPATH=$(pwd) python scripts/demo_pipeline.py
 ```
 
-This will print a concise summary of extracted events (medications, laboratories, conditions, procedures) and the version metadata including catalog information.
-
-For batch processing, use the CLI:
+Y para un resumen con muestras del repo:
 
 ```bash
 PYTHONPATH=$(pwd) python scripts/extract_folder.py --input samples/notes_sprintA --output out --summary --demo
 ```
 
-## Architecture
 
-The system follows a modular pipeline architecture:
+## Capacidades clave (qué resuelve hoy)
 
-1. **Preprocessing**: Text cleaning and clinical section detection
-2. **Hybrid Extraction**: Regex patterns + NLP models
-3. **Semantic Normalization**: Medical code mapping (ATC, ICD-10, LOINC)
-4. **Temporal Structuring**: Date parsing and temporal relations (planned)
-5. **Clinical Validation**: Consistency and constraint checking (planned)
-6. **Output Formatting**: Structured results with full evidence
+- Extracción clínica estructurada en español: medicamentos (dosis, vía, frecuencia), laboratorios (con unidades unificadas), diagnósticos y procedimientos (base).
+- Normalización semántica: ATC (fármacos), LOINC (labs), ICD‑10/SNOMED (dx/proc) con trazabilidad y versionado de catálogos.
+- Trazabilidad y explicabilidad: cada evento mantiene evidencia textual (spans) para auditoría.
+- Temporalidad y relaciones: identificación de expresiones temporales y relaciones básicas (antes/después/solapamiento) via reglas configurables.
+- Validación clínica: reglas para filtrar falsos positivos obvios, ordenar cronológicamente y asegurar coherencia básica.
+- Salida lista para analítica: JSON homogéneo, listo para tableros, indicadores y comparativas.
 
-## Project Structure
+
+## Estado actual (transparente)
+
+Incluido hoy:
+- Extracción híbrida de medicamentos y laboratorios con normalización a ATC/LOINC y unificación de unidades (p. ej., mg).
+- Diagnósticos y procedimientos en versión base (patrones + semillas ICD‑10/SNOMED + ganchos de normalización).
+- Inteligencia temporal MVP+ (detección de expresiones, anclajes, ventanas, frecuencias/duraciones) y relaciones temporales básicas (TLINKs).
+- Validadores clínicos MVP+ (negación activa, ordenamiento de eventos de laboratorio, cordura de dosis) y ruta única de normalización.
+- Pipeline end‑to‑end y modo batch (carpetas de notas), con catálogos opcionales y salida JSON con evidencia/intervalos.
+- Versionado/metadata de catálogos incorporado en la salida para auditoría.
+- Pruebas unitarias e integrales con datos de demostración, sin “mocks” en los flujos principales.
+
+Pendiente (alto impacto priorizado):
+- Conversiones de unidades específicas por analito (p. ej., mg/dL ↔ mmol/L dependientes del analito).
+- Ampliar cobertura y profundidad de normalización para diagnósticos/procedimientos (ICD‑10/SNOMED).
+- Validadores: rangos de dosis por fármaco y reglas específicas por sexo/enfermedad; deduplicación/interacciones.
+- Pulido de granularidad temporal por atributo y calibración fina de TLINKs.
+- Endurecimiento de QA y métricas de calidad para catálogos (colisiones de alias, completitud).
+
+Notas de desempeño de modelos:
+- Muy sólido en atributos de medicación y detección de negación/especulación en bench sintético.
+- Expresiones temporales: cobertura razonable en MVP, con espacio de mejora.
+- NER de enfermedad genérico en español: resultados discretos; se recomienda estrategia híbrida (patrones + semántica) para producción.
+
+
+## Roadmap propuesto (6–9 meses)
+
+Trimestre 1:
+- Conversiones de unidades específicas por analito (labs).
+- Ampliación de diagnósticos/procedimientos y normalización profunda.
+- Validadores clínicos: rangos de dosis, reglas por sexo/enfermedad, deduplicación/interacciones.
+- Calibración de TLINKs y granularidad temporal por atributo.
+
+Trimestre 2:
+- Servicio API on‑prem listo para producción con observabilidad (logs/métricas) y tolerancia a fallas.
+- Integraciones con ETL/ESB institucional y tableros de auditoría.
+- Mapeo opcional a perfiles FHIR para interoperabilidad.
+
+Trimestre 3:
+- Optimización de rendimiento (GPU/INT8 opcional, warm‑up, cachés).
+- Ampliación de casos de uso (crónicos, farmacovigilancia, alertas de calidad).
+- Programa de mejora continua con métricas externas (auditorías de aceptación).
+
+
+## Arquitectura (alto nivel)
+
+La arquitectura es modular y desacoplada:
+1) Preprocesamiento (limpieza y detección de secciones)
+2) Extracción híbrida (regex + NLP)
+3) Normalización semántica (ATC/ICD‑10/LOINC/SNOMED)
+4) Temporal (expresiones, anclajes y TLINKs básicos)
+5) Validación clínica (reglas configurables)
+6) Orquestación y formateo de salida
+
+Estructura del proyecto:
 
 ```
 EvideM/
 ├── src/
-│   ├── core/           # Domain entities and contracts
-│   ├── extractors/     # Extraction engines (regex, NLP, hybrid)
-│   ├── normalizers/    # Semantic normalization
-│   ├── temporal/       # Temporal processing (planned)
-│   ├── validators/     # Clinical validation (planned)
-│   └── orchestrator/   # Pipeline orchestration (planned)
-├── models/             # Pre-trained model cache
-├── configs/            # Configuration files
-├── tests/              # Test suite
-├── notebooks/          # Jupyter notebooks for development
-└── examples/           # Usage examples
+│   ├── core/           # Entidades de dominio y contratos
+│   ├── extractors/     # Motores de extracción (regex, NLP, híbrido)
+│   ├── normalizers/    # Normalización semántica
+│   ├── temporal/       # Procesamiento temporal
+│   ├── validators/     # Validación clínica
+│   └── orchestrator/   # Orquestación de pipeline
+├── models/             # Caché de modelos
+├── configs/            # Configuración
+├── tests/              # Pruebas unitarias e integrales
+├── notebooks/          # Notebooks de desarrollo
+└── examples/           # Ejemplos de uso
 ```
 
-## Models Used
 
-- **General Clinical NER**: PlanTL-GOB-ES/bsc-bio-ehr-es-pharmaconer
-- **Medication Attributes**: medspaner/roberta-es-clinical-trials-medic-attr-ner
-- **Temporal Expressions**: medspaner/roberta-es-clinical-trials-temporal-ner
-- **UMLS Entities**: medspaner/roberta-es-clinical-trials-umls-7sgs-ner
+## Modelos utilizados
 
-## Development
+- General Clinical NER: PlanTL‑GOB‑ES/bsc‑bio‑ehr‑es‑pharmaconer
+- Atributos de medicación: medspaner/roberta‑es‑clinical‑trials‑medic‑attr‑ner
+- Expresiones temporales: medspaner/roberta‑es‑clinical‑trials‑temporal‑ner
+- Entidades UMLS: medspaner/roberta‑es‑clinical‑trials‑umls‑7sgs‑ner
 
-### Running Tests
+Sugerencia: balancear precisión y latencia; usar reglas donde aportan precisión determinística y modelos donde aportan cobertura.
+
+
+## Rendimiento y escalabilidad
+
+- Eficiencia en CPU: inferencia por ventanas para notas largas; carga perezosa de modelos.
+- Escalado horizontal: particionar por documentos; contenedorización para distribuir carga.
+- Optimizaciones futuras: caché/warm‑up en alta concurrencia; GPU/INT8 opcionales según TCO.
+
+
+## Calidad, pruebas y cobertura
+
+Estrategia de calidad:
+- Sin “mocks” en rutas principales (sí datos de demo); trazabilidad completa; ruta única de normalización.
+- Estilo/formatos/tipos consistentes; cobertura de pruebas útil.
+
+Comandos:
 
 ```bash
-# Run all tests
+# Ejecutar todo
 pytest
 
-# Run with coverage
+# Con cobertura
 pytest --cov=evidem --cov-report=html
 
-# Run specific test file
+# Archivo específico
 pytest tests/test_medications.py
-```
 
-### Code Quality
-
-```bash
-# Format code
+# Formato y estática
 black src tests
-
-# Type checking
 mypy src
-
-# Linting
 pylint src
 ```
 
-## Benchmarks
 
-A self-contained benchmarking script is available to evaluate Spanish clinical NLP models by role with robust synthetic data.
+## Configuración por institución (JSON)
 
-Run:
+La carpeta `src/config/` admite personalización opcional, con defaults integrados:
+- `sections.json`: mapeo de secciones a aliases.
+- `disease_periods.json`: ventanas temporales por enfermedad.
+- `diseases.json`: códigos canónicos y sinónimos para packs y detección.
+- `lab_unit_conversions.json`: conversiones específicas por analito.
+- `lab_canonical_units.json`: normalización de casing de unidades.
 
-```bash
-python benchmarks/run_benchmarks.py
-```
 
-It will print a console summary and save a JSON report at `benchmarks/report.json`.
+## Integración y operación
 
-Optional: to include spaCy speed baselines, install spaCy models:
+Modos soportados:
+- Lote (Batch): procesamiento de carpetas de notas .txt para humo/pilotos/corridas regulares.
+- Librería embebible: integración directa en pipelines ETL/analítica.
+- Servicio API on‑prem (ruta natural): empaquetable en microservicio, sin exfiltración.
 
-```bash
-python -m spacy download es_core_news_lg
-python -m spacy download es_dep_news_trf
-```
+On‑prem por diseño: apto para entornos sin salida a Internet; CPU por defecto; GPU opcional.
 
-## Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Spanish clinical NLP models from PlanTL-GOB-ES and medspaner
-- Medical terminologies: ATC, ICD-10, LOINC, SNOMED CT
-- Colombian healthcare context and requirements
-
-## Configurability (JSON)
-
-The engine supports institution-level customization via JSON files in `src/config/`.
-All configs are optional; built-in defaults are used when a file is absent.
-
-- `sections.json`: map of section identifiers to header aliases.
-  - Schema: `{ "medicacion": ["medicación", "tratamiento", ...], ... }`
-- `disease_periods.json`: disease-specific temporal windows.
-  - Schema: `{ "ERC": {"start_offset_months": -6, "end_offset_months": 6, "reference_month": 6, "reference_day": 30 }, ... }`
-- `diseases.json`: canonical disease codes and synonyms for pack selection and detection.
-  - Schema: `{ "canonical": ["VIH", "ERC", ...], "synonyms": { "CKD": "ERC", "HIV": "VIH", ... } }`
-- `lab_unit_conversions.json`: analyte-specific conversions.
-  - Schema: `{ "glucosa": { "pairs": [["mmol/L", "mg/dL", 18.0], ["mg/dL", "mmol/L", 0.0555]] }, ... }`
-- `lab_canonical_units.json`: unit casing normalization.
-  - Schema: `{ "mg/dl": "mg/dL", "mmol/l": "mmol/L", ... }`
-
-## Using contracts DTOs with the pipeline
-
-If you prefer the canonical API models in `src/core/contracts.py`, you can construct a contracts `ExtractionRequest`
-and adapt it to the pipeline entrypoint using the built-in adapter. This is the recommended entry path for new integrations.
+Uso de contratos (DTOs) con el pipeline:
 
 ```python
 from src.core.contracts import ExtractionRequest as ContractsRequest
@@ -251,12 +278,68 @@ c_req = ContractsRequest(
     text="Paciente con HTA y DM2..."
 )
 pipe = ExtractionPipeline()
-# Use the adapter; it accepts dicts or Pydantic objects
+# El adaptador acepta dicts u objetos Pydantic
 req = ExtractionRequest.from_contracts(c_req.model_dump())
 resp = pipe.run(req)
 print(resp.model_dump())
 ```
 
-Notes:
-- The internal `pipeline.ExtractionRequest` exists for backward compatibility and internal use. For new code, prefer `core/contracts` + `ExtractionRequest.from_contracts(...)`.
-- This paves the way to deprecate the internal DTO once legacy uses are removed.
+
+## KPIs de éxito (seguimiento recomendado)
+
+- Precisión/recuperación por entidad (meds, labs, dx, proc) con metas por dominio.
+- Tasa de falsos positivos post‑validador.
+- Tiempo medio por documento y throughput horario en CPU.
+- Reducción de horas de auditoría manual y de glosas.
+- Cobertura de catálogos (porcentaje de eventos normalizados).
+- Trazabilidad: % de eventos con evidencia y metadatos completos.
+
+
+## Gobierno, seguridad y privacidad
+
+- On‑premise y sin exfiltración: PHI no sale del perímetro institucional.
+- Determinismo donde importa: reglas/validadores dan reproducibilidad; modelos dan cobertura.
+- Auditoría nativa: evidencia textual y metadatos de versión en la salida.
+
+
+## Riesgos y mitigaciones
+
+- Calidad OCR/ruido: preprocesamiento robusto y reglas tolerantes; incorporar feedback de campo.
+- Cobertura dx/proc: expansión con listas clínicas validadas y semillas ICD‑10/SNOMED; pruebas dirigidas por casos prioritarios.
+- Conversiones de laboratorio: tablas específicas por analito; validación con referentes de laboratorio.
+- Deriva de modelos: versiones congeladas, monitoreo de calidad y actualización controlada; fallback por reglas.
+- Sostenibilidad de catálogos: QA y versionado con métricas de integridad y colisiones.
+
+
+## Benchmarks
+
+Suite de benchmarking con datos sintéticos para evaluar modelos españoles por rol.
+
+```bash
+python benchmarks/run_benchmarks.py
+```
+
+Genera un resumen en consola y `benchmarks/report.json`. Opcionalmente, para incluir líneas base de spaCy:
+
+```bash
+python -m spacy download es_core_news_lg
+python -m spacy download es_dep_news_trf
+```
+
+
+## Contribuir y enlaces
+
+- Estado del proyecto: Alpha (0.1.0)
+- Ramas: `main` (estables); PRs bienvenidas
+- Issues: https://github.com/evidem/clinical-extractor/issues
+- Documentación: https://evidem.readthedocs.io
+
+Buenas prácticas de contribución:
+- Mantener una única ruta de normalización.
+- Estilo consistente (Black/Isort), tipos (mypy), lint (pylint).
+- Pruebas unitarias e integrales para cambios relevantes; evitar mocks en rutas principales.
+
+
+## Licencia
+
+Este proyecto está licenciado bajo MIT. Ver `LICENSE`.
