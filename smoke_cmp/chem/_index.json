@@ -1,0 +1,12 @@
+[
+  {
+    "file": "note_neg.txt",
+    "num_candidates": 0,
+    "avg_confidence": 0.0
+  },
+  {
+    "file": "note_pos.txt",
+    "num_candidates": 1,
+    "avg_confidence": 1.0
+  }
+]

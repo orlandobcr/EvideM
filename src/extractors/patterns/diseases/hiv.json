@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "HIV-specific extraction patterns for Colombian clinical texts",
+    "last_updated": "2024-01-01",
+    "disease": "HIV"
+  },
+  "specific_medications": {
+    "antiretrovirals": {
+      "patterns": [
+        {
+          "name": "nrti",
+          "pattern": "\\b(?:abacavir|ABC|zidovudina|AZT|ZDV|lamivudina|3TC|emtricitabina|FTC|tenofovir|TDF|TAF)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "NRTI"
+        },
+        {
+          "name": "nnrti",
+          "pattern": "\\b(?:efavirenz|EFV|rilpivirina|RPV|doravirina|DOR|nevirapina|NVP)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "NNRTI"
+        },
+        {
+          "name": "protease_inhibitors",
+          "pattern": "\\b(?:atazanavir|ATV|darunavir|DRV|lopinavir|LPV|ritonavir|RTV)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "PI"
+        },
+        {
+          "name": "integrase_inhibitors",
+          "pattern": "\\b(?:dolutegravir|DTG|raltegravir|RAL|elvitegravir|EVG|bictegravir|BIC)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "INSTI"
+        },
+        {
+          "name": "combinations",
+          "pattern": "\\b(?:Atripla|Genvoya|Triumeq|Odefsey|Biktarvy|Dovato|Delstrigo)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "STR"
+        }
+      ]
+    },
+    "opportunistic_prophylaxis": {
+      "patterns": [
+        {
+          "name": "pcp_prophylaxis",
+          "pattern": "\\b(?:trimetoprim|sulfametoxazol|TMP[/-]SMX|Bactrim|cotrimoxazol|pentamidina)\\b",
+          "flags": ["IGNORECASE"],
+          "indication": "PCP_prophylaxis"
+        },
+        {
+          "name": "mac_prophylaxis",
+          "pattern": "\\b(?:azitromicina|claritromicina)\\s+(?:profilaxis|profiláctico)",
+          "flags": ["IGNORECASE"],
+          "indication": "MAC_prophylaxis"
+        },
+        {
+          "name": "toxo_prophylaxis",
+          "pattern": "\\b(?:pirimetamina|sulfadiazina)\\b",
+          "flags": ["IGNORECASE"],
+          "indication": "toxoplasmosis_prophylaxis"
+        }
+      ]
+    }
+  },
+  "specific_labs": {
+    "hiv_monitoring": {
+      "patterns": [
+        {
+          "name": "cd4_count",
+          "pattern": "\\b(?:CD4|linfocitos\\s+CD4|conteo\\s+(?:de\\s+)?CD4|c[ée]lulas\\s+CD4)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc": "24467-3"
+        },
+        {
+          "name": "cd4_percentage",
+          "pattern": "\\b(?:CD4\\s*%|porcentaje\\s+(?:de\\s+)?CD4)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc": "8124-6"
+        },
+        {
+          "name": "viral_load",
+          "pattern": "\\b(?:carga\\s+viral|CV|copias/mL|log10|indetectable|suprimida)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc": "10351-5"
+        },
+        {
+          "name": "cd4_cd8_ratio",
+          "pattern": "\\b(?:CD4[/:]CD8|relaci[óo]n\\s+CD4[/:]CD8)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc": "54218-3"
+        }
+      ]
+    },
+    "resistance_testing": {
+      "patterns": [
+        {
+          "name": "genotype",
+          "pattern": "\\b(?:genotipo|genotipificaci[óo]n|resistencia\\s+genot[íi]pica)\\b",
+          "flags": ["IGNORECASE"]
+        },
+        {
+          "name": "resistance_mutations",
+          "pattern": "\\b(?:mutaci[óo]n|mutaciones|M184V|K103N|Y181C|resistencia\\s+a)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "screening_tests": {
+      "patterns": [
+        {
+          "name": "hiv_antibody",
+          "pattern": "\\b(?:anti-?VIH|anticuerpos?\\s+VIH|ELISA\\s+VIH|Western\\s+Blot)\\b",
+          "flags": ["IGNORECASE"]
+        },
+        {
+          "name": "hiv_antigen",
+          "pattern": "\\b(?:ant[íi]geno\\s+p24|Ag\\s+p24|combo\\s+Ag/Ac)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    }
+  },
+  "clinical_stages": {
+    "patterns": [
+      {
+        "name": "cdc_staging",
+        "pattern": "\\b(?:estadio|etapa|categor[íi]a)\\s+(?:CDC\\s+)?(?P<stage>A[123]|B[123]|C[123])\\b",
+        "flags": ["IGNORECASE"],
+        "groups": {
+          "stage": "stage"
+        }
+      },
+      {
+        "name": "who_staging",
+        "pattern": "\\b(?:estadio|etapa)\\s+(?:OMS|WHO)\\s+(?P<stage>[1-4]|I{1,3}|IV)\\b",
+        "flags": ["IGNORECASE"],
+        "groups": {
+          "stage": "stage"
+        }
+      }
+    ]
+  },
+  "opportunistic_infections": {
+    "patterns": [
+      {
+        "name": "common_ois",
+        "pattern": "\\b(?:pneumocystis|PCP|neumon[íi]a\\s+por\\s+pneumocystis|toxoplasmosis|criptococosis|candidiasis\\s+esof[áa]gica|CMV|citomegalovirus|MAC|mycobacterium\\s+avium|tuberculosis\\s+(?:pulmonar|extrapulmonar)|histoplasmosis|criptosporidiosis)\\b",
+        "flags": ["IGNORECASE"]
+      }
+    ]
+  },
+  "validation_rules": {
+    "cd4_ranges": {
+      "severe_immunosuppression": {
+        "cd4_threshold": 200,
+        "requires": ["opportunistic_prophylaxis"]
+      },
+      "moderate_immunosuppression": {
+        "cd4_range": [200, 500]
+      },
+      "normal_range": {
+        "cd4_range": [500, 1600]
+      }
+    },
+    "viral_load_targets": {
+      "undetectable": {
+        "threshold": 50,
+        "unit": "copies/mL"
+      },
+      "suppressed": {
+        "threshold": 200,
+        "unit": "copies/mL"
+      }
+    },
+    "gender_specific": {
+      "male_contraindicated": ["pregnancy_prophylaxis", "prenatal_vitamins"]
+    }
+  },
+  "temporal_patterns": {
+    "follow_up_intervals": {
+      "cd4_monitoring": {
+        "stable_patient": "6 months",
+        "new_diagnosis": "3 months",
+        "treatment_change": "1 month"
+      },
+      "viral_load_monitoring": {
+        "stable_patient": "6 months",
+        "new_diagnosis": "1 month",
+        "treatment_failure": "1 month"
+      }
+    }
+  }
+}

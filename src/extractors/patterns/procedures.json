@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Medical procedure extraction patterns for Spanish clinical texts",
+    "last_updated": "2024-01-01"
+  },
+  "patterns": {
+    "surgical_procedures": {
+      "description": "Surgical procedure patterns",
+      "patterns": [
+        {
+          "name": "general_surgery",
+          "pattern": "\\b(?:cirug[íi]a|operaci[óo]n|intervenci[óo]n\\s+quir[úu]rgica|procedimiento\\s+quir[úu]rgico)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_type": 0
+          }
+        },
+        {
+          "name": "specific_surgeries",
+          "pattern": "\\b(?:apendicectom[íi]a|colecistectom[íi]a|histerectom[íi]a|ces[áa]rea|herniorrafia|laparotom[íi]a|laparoscopia|artroscopia|bypass|angioplastia|cateterismo|mastectom[íi]a|prostatectom[íi]a|nefrectom[íi]a|gastrectom[íi]a|colectom[íi]a|tiroidectom[íi]a)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "orthopedic_procedures",
+          "pattern": "\\b(?:osteosintesis|artroplastia|reducci[óo]n\\s+(?:abierta|cerrada)|fijaci[óo]n\\s+(?:interna|externa)|reemplazo\\s+(?:de\\s+)?(?:cadera|rodilla)|artrodesis)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        }
+      ]
+    },
+    "diagnostic_procedures": {
+      "description": "Diagnostic procedure patterns",
+      "patterns": [
+        {
+          "name": "imaging_studies",
+          "pattern": "\\b(?:radiograf[íi]a|rayos?\\s*X|Rx|tomograf[íi]a|TAC|TC|scan|resonancia\\s+magn[ée]tica|RM|RMN|ecograf[íi]a|ultrasonido|eco|mamograf[íi]a|angiograf[íi]a|fluoroscopia)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "imaging_type": 0
+          }
+        },
+        {
+          "name": "endoscopy_procedures",
+          "pattern": "\\b(?:endoscopia|gastroscopia|colonoscopia|broncoscopia|cistoscopia|laringoscopia|artroscopia|histeroscopia|CPRE|colangiopancreatograf[íi]a)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "biopsy_procedures",
+          "pattern": "\\b(?:biopsia|BAAF|punci[óo]n\\s+aspiraci[óo]n|trucut|core\\s+biopsy)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_type": 0
+          }
+        },
+        {
+          "name": "cardiac_procedures",
+          "pattern": "\\b(?:electrocardiograma|ECG|EKG|ecocardiograma|eco\\s+(?:trans)?tor[áa]cico|cateterismo\\s+card[íi]aco|angiograf[íi]a\\s+coronaria|prueba\\s+de\\s+esfuerzo|Holter|MAPA)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "neurological_procedures",
+          "pattern": "\\b(?:electroencefalograma|EEG|electromiograf[íi]a|EMG|punci[óo]n\\s+lumbar|potenciales\\s+evocados)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        }
+      ]
+    },
+    "therapeutic_procedures": {
+      "description": "Therapeutic procedure patterns",
+      "patterns": [
+        {
+          "name": "dialysis",
+          "pattern": "\\b(?:di[áa]lisis|hemodi[áa]lisis|di[áa]lisis\\s+peritoneal|DPCA|DPA|hemofiltración)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "transfusion",
+          "pattern": "\\b(?:transfusi[óo]n|hemotransfusi[óo]n|gl[óo]bulos\\s+rojos|plaquetas|plasma\\s+fresco|crioprecipitado)\\s*(?:\\d+\\s*(?:unidades?|U))?",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "drainage_procedures",
+          "pattern": "\\b(?:drenaje|toracocentesis|paracentesis|artrocentesis|punci[óo]n\\s+(?:pleural|abdominal|articular))\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "respiratory_procedures",
+          "pattern": "\\b(?:intubaci[óo]n|extubaci[óo]n|traqueostom[íi]a|ventilaci[óo]n\\s+mec[áa]nica|CPAP|BiPAP|oxigenoterapia)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "wound_care",
+          "pattern": "\\b(?:curaci[óo]n|debridamiento|sutura|lavado\\s+quir[úu]rgico|VAC|terapia\\s+de\\s+presi[óo]n\\s+negativa)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        },
+        {
+          "name": "coronary_stent",
+          "pattern": "\\b(?:angioplastia\\s+(?:con\\s+)?stent\\s+coronari[oa]|colocaci[óo]n\\s+de\\s+stent\\s+coronari[oa]|implante\\s+de\\s+stent\\s+coronari[oa])\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "procedure_name": 0
+          }
+        }
+      ]
+    },
+    "anesthesia_patterns": {
+      "description": "Anesthesia-related patterns",
+      "patterns": [
+        {
+          "name": "anesthesia_types",
+          "pattern": "\\b(?:anestesia\\s+(?:general|local|regional|espinal|epidural|raquidea)|sedaci[óo]n|bloqueo\\s+(?:nervioso|perif[ée]rico))\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "anesthesia_type": 0
+          }
+        }
+      ]
+    },
+    "temporal_patterns": {
+      "description": "Temporal patterns for procedures",
+      "patterns": [
+        {
+          "name": "procedure_scheduling",
+          "pattern": "(?:programar|programado|agendar|agendado|citar|citado)\\s+(?:para|el)",
+          "flags": ["IGNORECASE"],
+          "event_type": "scheduled"
+        },
+        {
+          "name": "procedure_performed",
+          "pattern": "(?:realiz[óo]|realizado|practic[óo]|practicado|efectu[óo]|efectuado|llev[óo]\\s+a\\s+cabo)",
+          "flags": ["IGNORECASE"],
+          "event_type": "performed"
+        },
+        {
+          "name": "procedure_cancelled",
+          "pattern": "(?:cancel[óo]|cancelado|suspendi[óo]|suspendido|posterg[óo]|postergado|aplaz[óo]|aplazado)",
+          "flags": ["IGNORECASE"],
+          "event_type": "cancelled"
+        },
+        {
+          "name": "postoperative_day",
+          "pattern": "(?:POP|postoperatorio|post\\s*operatorio|d[íi]a\\s+postoperatorio)\\s*(?:#|n[úu]mero)?\\s*(?P<day>\\d+)",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "postop_day": "day"
+          }
+        }
+      ]
+    },
+    "anatomical_locations": {
+      "description": "Anatomical location patterns",
+      "patterns": [
+        {
+          "name": "body_regions",
+          "pattern": "\\b(?:cabeza|cuello|t[óo]rax|abdomen|pelvis|extremidad(?:es)?\\s+(?:superior(?:es)?|inferior(?:es)?)|miembro\\s+(?:superior|inferior)\\s+(?:derecho|izquierdo))\\b",
+          "flags": ["IGNORECASE"]
+        },
+        {
+          "name": "organs",
+          "pattern": "\\b(?:coraz[óo]n|pulm[óo]n(?:es)?|h[íi]gado|ri[ñn][óo]n(?:es)?|bazo|p[áa]ncreas|est[óo]mago|intestino|colon|ves[íi]cula|pr[óo]stata|[úu]tero|ovario|cerebro)\\b",
+          "flags": ["IGNORECASE"]
+        },
+        {
+          "name": "laterality",
+          "pattern": "\\b(?:derech[oa]|izquierd[oa]|bilateral|unilateral)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "procedure_modifiers": {
+      "description": "Procedure modifier patterns",
+      "patterns": [
+        {
+          "name": "urgency",
+          "pattern": "\\b(?:urgente|urgencia|emergencia|emergente|electiv[oa]|programad[oa])\\b",
+          "flags": ["IGNORECASE"]
+        },
+        {
+          "name": "approach",
+          "pattern": "\\b(?:abierta|cerrada|laparosc[óo]pica|endosc[óo]pica|percut[áa]nea|transvenosa|transarterial)\\b",
+          "flags": ["IGNORECASE"]
+        },
+        {
+          "name": "complications",
+          "pattern": "\\b(?:sin\\s+complicaciones|complicado|complejo|dif[íi]cil|simple)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "combined_patterns": {
+      "description": "Patterns that capture complete procedure descriptions",
+      "patterns": [
+        {
+          "name": "procedure_with_location",
+          "pattern": "(?P<procedure>\\w+(?:\\s+\\w+){0,2})\\s+(?:de|del|en)\\s+(?P<location>\\w+(?:\\s+\\w+)?)",
+          "flags": ["IGNORECASE"],
+          "context_window": {
+            "left": 100,
+            "right": 100
+          }
+        }
+      ]
+    }
+  },
+  "exclusion_patterns": {
+    "description": "Patterns to exclude false positives",
+    "patterns": [
+      "antecedente\\s+de",
+      "historia\\s+de",
+      "niega",
+      "sin\\s+evidencia\\s+de",
+      "descarta"
+    ]
+  },
+  "context_keywords": {
+    "description": "Keywords that indicate procedure context",
+    "before": ["realizar", "practicar", "someter", "llevar a cabo", "indicar", "programar"],
+    "after": ["exitoso", "sin complicaciones", "con hallazgos", "normal", "completado"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "patterns": {
+    "test_names": {
+      "patterns": [
+        { "name": "glucose_aliases", "pattern": "\\b(glucosa|glucemia|glucose|gluc)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["2345-7", "2339-0"]} },
+        { "name": "creatinine_aliases", "pattern": "\\b(creatinina|creatinine)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["2160-0"]} },
+        { "name": "hba1c_aliases", "pattern": "\\b(hba1c|hemoglobina\\s+(?:glicosilada|glicada))\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["4548-4"]} }
+      ]
+    },
+    "values": {
+      "patterns": [
+        { "name": "numeric_with_unit", "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg\\s*/\\s*dl|mmol\\s*/\\s*l|µmol\\s*/\\s*l|u\\s*/\\s*l|iu\\s*/\\s*l|ng\\s*/\\s*ml|pg\\s*/\\s*ml|g\\s*/\\s*dl|%|10\\^3\\s*/\\s*ul)", "flags": ["IGNORECASE"], "groups": {"value": "value", "unit": "unit"} },
+        { "name": "operator_value", "pattern": "(?P<operator>[<>]=?)\\s*(?P<value>\\d+(?:[.,]\\d+)?)", "flags": ["IGNORECASE"], "groups": {"operator": "operator", "value": "value"} },
+        { "name": "qualitative", "pattern": "\\b(?P<qualitative_result>reactivo|no\\s+reactivo|positivo|negativo)\\b", "flags": ["IGNORECASE"], "groups": {"qualitative_result": "qualitative_result"} }
+      ]
+    }
+  }
+}

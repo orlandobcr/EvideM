@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Diagnosis extraction patterns for Spanish clinical texts",
+    "last_updated": "2025-11-03"
+  },
+  "patterns": {
+    "dx_main": {
+      "description": "Core diagnosis name patterns and common abbreviations",
+      "patterns": [
+        {
+          "name": "fibrilacion_auricular_abbrev",
+          "pattern": "\\bFA\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"dx_name": 0}
+        },
+        {
+          "name": "fibrilacion_auricular_full",
+          "pattern": "\\bfibrilaci[óo]n\\s+auricular\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"dx_name": 0}
+        },
+        {
+          "name": "infarto_agudo_miocardio_abbrev",
+          "pattern": "\\bIAM\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"dx_name": 0}
+        },
+        {
+          "name": "infarto_agudo_miocardio_full",
+          "pattern": "\\binfarto\\s+agudo\\s+de\\s+miocardio\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"dx_name": 0}
+        }
+      ]
+    }
+  },
+  "exclusion_patterns": {
+    "description": "Exclude negated or ruled-out contexts (sentence-scoped)",
+    "patterns": [
+      "niega",
+      "descarta",
+      "sin\\s+evidencia\\s+de"
+    ]
+  }
+}

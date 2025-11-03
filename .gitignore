@@ -1,0 +1,87 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.env.*
+*.env
+.venv/
+venv/
+env/
+ENV/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Packaging logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Test/coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+**/coverage*.xml
+
+# Type checkers
+.mypy_cache/
+.pytype/
+.pyre/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE/editor
+.vscode/
+.idea/
+*.code-workspace
+
+# Caches and model caches
+.cache/
+**/cache/
+models/cache/
+
+# Model/artifact files
+*.ckpt
+*.pt
+*.bin
+*.onnx
+*.pb
+*.h5
+
+# HuggingFace/TF/Torch caches (project-local naming)
+**/transformers_cache/
+**/torch_cache/
+**/tf_cache/
+**/tfhub_cache/
+
+# Project generated outputs
+out/
+smoke_out/
+smoke_out_no_chem/
+smoke_cmp/comparison.csv
+smoke_cmp/comparison.json
+
+# Logs
+logs/
+*.log
+**/Logs/
+**/logs.txt
+
+# External reference project (omit entirely)
+regex_based_related_extraction_project/
+
+# Node (if any subtools are used)
+node_modules/

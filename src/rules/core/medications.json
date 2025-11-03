@@ -1,0 +1,62 @@
+{
+  "patterns": {
+    "drug_name": {
+      "patterns": [
+        {
+          "name": "drug_generic_common",
+          "pattern": "\\b(metformina|ibuprofeno|amlodipina|paracetamol|omeprazol|losartan|enalapril|atorvastatina|simvastatina|rosuvastatina|warfarina|clopidogrel|amoxicilina|ceftriaxona|ciprofloxacina|azitromicina|insulina(?:\\s+glargina|\\s+nph)?)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"drug": 0},
+          "confidence": 0.95,
+          "context_window": {"left": 30, "right": 15}
+        }
+      ]
+    },
+    "dose": {
+      "patterns": [
+        {
+          "name": "dose_value_unit",
+          "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg|g|mcg|µg|ml)",
+          "flags": ["IGNORECASE"],
+          "groups": {"value": "value", "unit": "unit"}
+        }
+      ]
+    },
+    "frequency": {
+      "patterns": [
+        {
+          "name": "cada_num_time",
+          "pattern": "\\bcada\\s*(?P<num>\\d{1,2})\\s*(?P<unit>h(?:oras)?|d(?:[íi]as)?)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"hours": "num"}
+        },
+        {
+          "name": "freq_abbrev",
+          "pattern": "\\b(?P<freq>bid|tid|qid|q\\d+h|q\\d+d)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"freq": "freq"}
+        }
+      ]
+    },
+    "route": {
+      "patterns": [
+        {
+          "name": "route_common",
+          "pattern": "\\b(?P<route>iv|im|sc|vo|po|sl|top|inh)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"route": "route"}
+        }
+      ]
+    },
+    "form": {
+      "patterns": [
+        {
+          "name": "form_common",
+          "pattern": "\\b(tableta|tabl(?:\\.|eta)?|caps(?:\\.|ula|\\u00F3?la)|ampolla|jarabe|suspensi\\u00F3n)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"form": 0}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "glucosa": { "loinc": "2345-7", "aliases": ["glucemia", "glucose", "gluc"], "units": ["mg/dL", "mmol/L"] },
+  "hemoglobina glicosilada": { "loinc": "4548-4", "aliases": ["hba1c", "hemoglobina glicada"], "units": ["%"] },
+  "creatinina": { "loinc": "2160-0", "aliases": ["creatinine"], "units": ["mg/dL", "µmol/L"] },
+  "colesterol total": { "loinc": "2093-3", "aliases": ["cholesterol total"], "units": ["mg/dL", "mmol/L"] },
+
+  "hdl colesterol": { "loinc": "2085-9", "aliases": ["hdl", "hdl cholesterol"], "units": ["mg/dL", "mmol/L"] },
+  "ldl colesterol": { "loinc": "2089-1", "aliases": ["ldl", "ldl cholesterol"], "units": ["mg/dL", "mmol/L"] },
+  "triglicéridos": { "loinc": "2571-8", "aliases": ["trigliceridos", "triglycerides"], "units": ["mg/dL", "mmol/L"] },
+
+  "tgo": { "loinc": "1920-8", "aliases": ["ast", "aspartato aminotransferasa"], "units": ["U/L"] },
+  "tgp": { "loinc": "1742-6", "aliases": ["alt", "alanina aminotransferasa"], "units": ["U/L"] },
+
+  "hemoglobina": { "loinc": "718-7", "aliases": ["hb", "hemoglobin"], "units": ["g/dL"] },
+  "hematocrito": { "loinc": "4544-3", "aliases": ["hct", "hematocrit"], "units": ["%"] },
+  "plaquetas": { "loinc": "777-3", "aliases": ["platelets"], "units": ["10^3/uL"] },
+  "leucocitos": { "loinc": "6690-2", "aliases": ["white blood cells", "wbc"], "units": ["10^3/uL"] },
+
+  "sodio": { "loinc": "2951-2", "aliases": ["sodium", "na"], "units": ["mmol/L", "mEq/L"] },
+  "potasio": { "loinc": "2823-3", "aliases": ["potassium", "k"], "units": ["mmol/L", "mEq/L"] },
+  "cloro": { "loinc": "2075-0", "aliases": ["chloride", "cl"], "units": ["mmol/L"] },
+  "bicarbonato": { "loinc": "1963-8", "aliases": ["bicarbonate", "hco3"], "units": ["mmol/L"] },
+
+  "tsh": { "loinc": "3016-3", "aliases": ["tirotropina"], "units": ["uIU/mL", "mIU/L"] },
+  "t4 libre": { "loinc": "3024-7", "aliases": ["t4l", "free t4"], "units": ["ng/dL", "pmol/L"] },
+  "t3 libre": { "loinc": "3051-0", "aliases": ["t3l", "free t3"], "units": ["pg/mL", "pmol/L"] },
+
+  "psa": { "loinc": "2857-1", "aliases": ["antígeno prostático específico", "prostate specific antigen"], "units": ["ng/mL"] },
+  "hcg": { "loinc": "19080-1", "aliases": ["gonadotropina coriónica"], "units": ["mIU/mL"] },
+  "proteína c reactiva": { "loinc": "1988-5", "aliases": ["pcr", "crp"], "units": ["mg/L"] },
+
+  "vdrl": { "loinc": "20507-0", "aliases": ["rpr"], "units": ["reactivo/no reactivo"] },
+  "hbsag": { "loinc": "5195-3", "aliases": ["antígeno de superficie de hepatitis b"], "units": ["reactivo/no reactivo"] },
+  "anti-hcv": { "loinc": "13955-0", "aliases": ["anticuerpos hepatitis c"], "units": ["reactivo/no reactivo"] }
+}

@@ -1,0 +1,15 @@
+{
+  "hipertensión arterial": { "icd10": "I10", "aliases": ["hta", "hipertension arterial", "hipertensión", "hipertension"] },
+  "diabetes mellitus tipo 2": { "icd10": "E11", "aliases": ["diabetes tipo 2", "dm2", "diabetes mellitus 2", "diabetes t2"] },
+  "neumonía": { "icd10": "J18.9", "aliases": ["neumonia", "neumonia adquirida en la comunidad", "neumonía adquirida en la comunidad", "nac"] },
+  "covid-19": { "icd10": "U07.1", "aliases": ["covid", "covid19", "covid-19", "covid 19", "sars-cov-2"] },
+  "infarto agudo de miocardio": { "icd10": "I21", "aliases": ["iam", "infarto", "infarto miocardio"] },
+  "fibrilación auricular": { "icd10": "I48", "aliases": ["fa", "fibrilacion auricular"] },
+  "insuficiencia cardiaca": { "icd10": "I50.9", "aliases": ["ic", "insuficiencia cardíaca", "icc"] },
+  "epoc": { "icd10": "J44.9", "aliases": ["EPOC", "enfisema", "bronquitis crónica", "bronquitis cronica"] },
+  "enfermedad renal crónica": { "icd10": "N18.9", "aliases": ["erc", "enfermedad renal cronica", "insuficiencia renal cronica"] },
+  "cáncer": { "icd10": "C80.1", "aliases": ["cancer", "neoplasia", "tumor maligno"] },
+  "embarazo": { "icd10": "Z34.9", "aliases": ["gestante", "preñez", "estado de embarazo"] },
+  "hiperlipidemia": { "icd10": "E78.5", "aliases": ["dislipidemia", "hipercolesterolemia"] },
+  "asma": { "icd10": "J45.9", "aliases": ["asma bronquial"] }
+}

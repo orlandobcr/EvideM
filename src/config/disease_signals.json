@@ -1,0 +1,20 @@
+{
+  "VIH": {
+    "phrases": [["vih", 0.5], ["hiv", 0.5], ["sida", 0.4], ["antirretroviral", 0.3]],
+    "labs": [["cd4", 0.6], ["carga viral", 0.7]],
+    "meds": [["tenofovir", 0.4], ["dolutegravir", 0.4], ["efavirenz", 0.3]],
+    "sections": [["vih", 0.6]]
+  },
+  "ERC": {
+    "phrases": [["enfermedad renal crónica", 0.6], ["erc", 0.5], ["nefrología", 0.4]],
+    "labs": [["tfg", 0.6], ["egfr", 0.6], ["albuminuria", 0.5]],
+    "meds": [["eritropoyetina", 0.3]],
+    "sections": [["nefrología", 0.5]]
+  },
+  "HTA_DM": {
+    "phrases": [["hipertensión", 0.6], ["hta", 0.5], ["diabetes", 0.6], ["dm2", 0.5], ["control metabólico", 0.3]],
+    "labs": [["hba1c", 0.7], ["glucosa", 0.6], ["glucemia", 0.6], ["ldl", 0.5], ["hdl", 0.4], ["triglicéridos", 0.5], ["colesterol", 0.4]],
+    "meds": [["metformina", 0.5], ["insulina", 0.5], ["losartán", 0.4], ["amlodipina", 0.4], ["enalapril", 0.3], ["atorvastatina", 0.3]],
+    "sections": [["hipertensión", 0.6], ["diabetes", 0.6]]
+  }
+}

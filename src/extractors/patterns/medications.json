@@ -1,0 +1,248 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Medication extraction patterns for Spanish clinical texts",
+    "last_updated": "2024-01-01"
+  },
+  "patterns": {
+    "drug_name": {
+      "description": "Common medication names and variations",
+      "patterns": [
+        {
+          "name": "generic_drug",
+          "pattern": "\\b(?:metformina|omeprazol|losartan|atorvastatina|levotiroxina|amlodipino|metoprolol|enalapril|hidroclorotiazida|furosemida|insulina|warfarina|clopidogrel|aspirina|ASA|dipirona|acetaminof[eé]n|paracetamol|ibuprofeno|diclofenaco|tramadol|morfina|fentanilo|prednisona|dexametasona|amoxicilina|ciprofloxacino|azitromicina|clindamicina|vancomicina|meropenem)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "drug": 0
+          }
+        }
+      ]
+    },
+    "dose": {
+      "description": "Medication dose patterns",
+      "patterns": [
+        {
+          "name": "dose_with_unit",
+          "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg|g|mcg|μg|ml|cc|UI?|unidades?|mEq|mmol)(?:\\b|(?=[\\s/]))",
+          "flags": ["IGNORECASE"],
+          "context_window": {
+            "left": 50,
+            "right": 50
+          },
+          "groups": {
+            "value": "value",
+            "unit": "unit"
+          }
+        },
+        {
+          "name": "dose_fraction",
+          "pattern": "(?P<value>(?:1/2|1/4|3/4|½|¼|¾))\\s*(?P<ref>(?:tableta|tab|comprimido|cápsula|cap|ampolla|amp))",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "value": "value",
+            "reference": "ref"
+          }
+        },
+        {
+          "name": "dose_range",
+          "pattern": "(?P<min>\\d+(?:[.,]\\d+)?)\\s*[-–]\\s*(?P<max>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg|g|mcg|ml|UI)",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "min_value": "min",
+            "max_value": "max",
+            "unit": "unit"
+          }
+        }
+      ]
+    },
+    "route": {
+      "description": "Administration route patterns",
+      "patterns": [
+        {
+          "name": "oral_route",
+          "pattern": "\\b(?:V\\.?O\\.?|v[íi]a\\s+oral|oral|P\\.?O\\.?|per\\s+os)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "VO",
+          "confidence": 0.95
+        },
+        {
+          "name": "intravenous_route",
+          "pattern": "\\b(?:I\\.?V\\.?|intravenoso|endovenoso|E\\.?V\\.?|parenteral)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "IV",
+          "confidence": 0.95
+        },
+        {
+          "name": "intramuscular_route",
+          "pattern": "\\b(?:I\\.?M\\.?|intramuscular)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "IM",
+          "confidence": 0.95
+        },
+        {
+          "name": "subcutaneous_route",
+          "pattern": "\\b(?:S\\.?C\\.?|subcut[áa]neo|sub-?cut[áa]neo)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "SC",
+          "confidence": 0.95
+        },
+        {
+          "name": "topical_route",
+          "pattern": "\\b(?:t[óo]pico|aplicar|aplicaci[óo]n|crema|ung[üu]ento|gel)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "TOP",
+          "confidence": 0.9
+        },
+        {
+          "name": "inhalation_route",
+          "pattern": "\\b(?:inhalado|inhalaci[óo]n|nebulizaci[óo]n|aerosol)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "INH",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "frequency": {
+      "description": "Dosing frequency patterns",
+      "patterns": [
+        {
+          "name": "every_n_hours",
+          "pattern": "(?:cada|c/)\\s*(?P<hours>\\d{1,2})\\s*(?:h(?:oras?)?|hrs?)",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "interval_hours": "hours"
+          },
+          "normalized_format": "q{hours}h"
+        },
+        {
+          "name": "times_per_day",
+          "pattern": "(?P<times>\\d+)\\s*(?:veces?|x)\\s*/\\s*d[íi]a",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "times_per_day": "times"
+          }
+        },
+        {
+          "name": "latin_abbreviations",
+          "pattern": "\\b(?P<abbrev>QD|OD|BID|TID|QID|QOD|PRN|HS|AC|PC|STAT)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "abbreviation": "abbrev"
+          },
+          "mapping": {
+            "QD": "once daily",
+            "OD": "once daily",
+            "BID": "twice daily",
+            "TID": "three times daily",
+            "QID": "four times daily",
+            "QOD": "every other day",
+            "PRN": "as needed",
+            "HS": "at bedtime",
+            "AC": "before meals",
+            "PC": "after meals",
+            "STAT": "immediately"
+          }
+        },
+        {
+          "name": "daily_moments",
+          "pattern": "(?:en\\s+la\\s+)?(?P<moment>ma[ñn]ana|tarde|noche|desayuno|almuerzo|comida|cena)",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "moment": "moment"
+          }
+        },
+        {
+          "name": "continuous_infusion",
+          "pattern": "(?:infusi[óo]n|goteo)\\s+(?:continua|continuo)",
+          "flags": ["IGNORECASE"],
+          "normalized": "continuous"
+        }
+      ]
+    },
+    "duration": {
+      "description": "Treatment duration patterns",
+      "patterns": [
+        {
+          "name": "duration_days",
+          "pattern": "(?:por|durante)\\s*(?P<value>\\d+)\\s*d[íi]as?",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "duration_value": "value",
+            "duration_unit": "days"
+          }
+        },
+        {
+          "name": "duration_weeks",
+          "pattern": "(?:por|durante)\\s*(?P<value>\\d+)\\s*semanas?",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "duration_value": "value",
+            "duration_unit": "weeks"
+          }
+        },
+        {
+          "name": "duration_months",
+          "pattern": "(?:por|durante)\\s*(?P<value>\\d+)\\s*mes(?:es)?",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "duration_value": "value",
+            "duration_unit": "months"
+          }
+        }
+      ]
+    },
+    "instructions": {
+      "description": "Special administration instructions",
+      "patterns": [
+        {
+          "name": "with_food",
+          "pattern": "(?:con|durante)\\s+(?:las\\s+)?comidas?",
+          "flags": ["IGNORECASE"],
+          "tag": "with_food"
+        },
+        {
+          "name": "empty_stomach",
+          "pattern": "(?:ayunas|est[óo]mago\\s+vac[íi]o)",
+          "flags": ["IGNORECASE"],
+          "tag": "empty_stomach"
+        },
+        {
+          "name": "do_not_crush",
+          "pattern": "no\\s+(?:triturar|masticar|partir)",
+          "flags": ["IGNORECASE"],
+          "tag": "do_not_crush"
+        }
+      ]
+    },
+    "combined_patterns": {
+      "description": "Patterns that capture multiple medication attributes",
+      "patterns": [
+        {
+          "name": "complete_prescription",
+          "pattern": "(?P<drug>\\w+(?:\\s+\\w+)?)\\s+(?P<dose>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg|g|ml)\\s+(?P<route>V\\.?O\\.?|I\\.?V\\.?|I\\.?M\\.?|S\\.?C\\.?)\\s+(?:cada\\s*(?P<freq>\\d+)\\s*h(?:oras?)?|(?P<times>\\d+)\\s*(?:veces?|x)/d[íi]a)",
+          "flags": ["IGNORECASE"],
+          "confidence": 0.95,
+          "context_window": {
+            "left": 100,
+            "right": 100
+          }
+        }
+      ]
+    }
+  },
+  "exclusion_patterns": {
+    "description": "Patterns to exclude false positives",
+    "patterns": [
+      "alergia\\s+a",
+      "alergico\\s+a",
+      "suspender",
+      "no\\s+administrar",
+      "contraindicado"
+    ]
+  },
+  "context_keywords": {
+    "description": "Keywords that indicate medication context",
+    "before": ["prescribe", "indicar", "administrar", "continuar", "iniciar", "tomar"],
+    "after": ["tabletas", "comprimidos", "cápsulas", "ampollas", "gotas", "jarabe"]
+  }
+}

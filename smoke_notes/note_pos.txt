@@ -1,0 +1,9 @@
+ANAMNESIS:
+Paciente de 55 años con diabetes mellitus tipo 2.
+
+MEDICAMENTOS:
+- Metformina 850 mg VO cada 12 horas
+- Omeprazol 20 mg VO en ayunas por 14 días
+
+EVOLUCIÓN CLÍNICA:
+Se observa mejoría.

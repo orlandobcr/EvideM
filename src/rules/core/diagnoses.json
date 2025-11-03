@@ -1,0 +1,25 @@
+{
+  "patterns": {
+    "terms": {
+      "patterns": [
+        { "name": "htn", "pattern": "\\b(hipertensi[óo]n(?:\\s+arterial)?)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "dm2_full", "pattern": "\\b(diabetes(?:\\s+mellitus)?(?:\\s+tipo\\s*2|\\s*tipo\\s*ii|\\s*dm2))\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "dm2_standalone", "pattern": "\\b((?:dm2)|(?:tipo\\s*2)|(?:tipo\\s*ii))\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "pneumonia", "pattern": "\\b(neumon[íi]a)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "covid19", "pattern": "\\b(covid(?:-?19)?)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "fa_abbrev", "pattern": "\\b(FA(?:\\s+cr[oó]nic[ao])?)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "fa_full", "pattern": "\\b(fibrilaci[óo]n\\s+auricular(?:\\s+cr[oó]nic[ao])?)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "iam_abbrev", "pattern": "\\b(IAM)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "iam_full", "pattern": "\\b(infarto\\s+agudo\\s+de\\s+miocardio)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "erc_variants", "pattern": "\\b(enfermedad\\s+renal\\s+cr[óo]nic[ao]|insuficiencia\\s+renal\\s+cr[óo]nic[ao]|erc)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "epoc", "pattern": "\\b(EPOC|enfermedad\\s+pulmonar\\s+obstructiva\\s+cr[óo]nic[ao])\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "acv_ictus", "pattern": "\\b(ACV|ictus|accidente\\s+cerebrovascular|evento\\s+(?:cerebro|vascular)\\s+cerebral)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "tep", "pattern": "\\b(TEP|tromboembolismo\\s+pulmonar|embolia\\s+pulmonar)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "neumotorax", "pattern": "\\b(neumot[óo]rax)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "ci", "pattern": "\\b(cardiopat[íi]a\\s+isqu[ée]mica|enfermedad\\s+coronaria|coronariopat[íi]a|eci|ci)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} },
+        { "name": "tvp", "pattern": "\\b(TVP|trombosis\\s+venosa\\s+prof(?:unda)?)\\b", "flags": ["IGNORECASE"], "groups": {"dx_name": 1} }
+      ]
+    }
+  },
+  "exclusion_patterns": { "patterns": ["antecedente de", "descartar", "a descartar", "sin\\s+evidencia\\s+de", "niega"] }
+}

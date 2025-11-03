@@ -1,0 +1,29 @@
+{
+  "medication": {
+    "global": [
+      "alergia a",
+      "suspender",
+      "no tomar",
+      "evitar"
+    ],
+    "sections": {
+      "medicacion": [
+        "alergia a",
+        "suspender"
+      ]
+    }
+  },
+  "laboratory": {
+    "global": [
+      "sin valor",
+      "control sin valor",
+      "no se reporta"
+    ],
+    "sections": {
+      "laboratorio": [
+        "sin valor",
+        "no se reporta"
+      ]
+    }
+  }
+}

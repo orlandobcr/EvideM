@@ -1,0 +1,10 @@
+{
+  "med_attr_min_score": 0.70,
+  "temporal_min_score": 0.55,
+  "chem_min_score": 0.90,
+  "chem_require_section": ["medicacion"],
+  "chem_require_catalog": true,
+  "agreement_bonus": 0.10,
+  "relation_bonus": 0.10,
+  "speculation_penalty": 0.80
+}

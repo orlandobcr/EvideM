@@ -1,0 +1,25 @@
+{
+  "canonical": ["VIH", "CANCER", "ERC", "ARTRITIS", "HTA", "DM2", "HTA_DM"],
+  "synonyms": {
+    "HIV": "VIH",
+    "AIDS": "VIH",
+    "VIH": "VIH",
+    "CANCER": "CANCER",
+    "NEOPLASIA": "CANCER",
+    "TUMOR": "CANCER",
+    "CKD": "ERC",
+    "ERC": "ERC",
+    "RENAL CHRONIC DISEASE": "ERC",
+    "ARTHRITIS": "ARTRITIS",
+    "ARTRITIS": "ARTRITIS",
+    "HTN": "HTA",
+    "HYPERTENSION": "HTA",
+    "HIPERTENSION": "HTA",
+    "HTA": "HTA",
+    "T2DM": "DM2",
+    "DM2": "DM2",
+    "DIABETES TIPO 2": "DM2",
+    "DIABETES MELLITUS TIPO 2": "DM2"
+  },
+  "require_canonical": true
+}

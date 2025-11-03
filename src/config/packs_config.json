@@ -1,0 +1,25 @@
+{
+  "core": {
+    "medications": ["src/rules/core/medications.json"],
+    "laboratories": ["src/rules/core/labs.json"],
+    "diagnoses": ["src/rules/core/diagnoses.json"],
+    "procedures": ["src/rules/core/procedures.json"]
+  },
+  "disease": {
+    "VIH": {
+      "laboratories": ["src/rules/disease/VIH.json"]
+    },
+    "ERC": {
+      "laboratories": ["src/rules/disease/ERC.json"]
+    },
+    "CANCER": {
+      "oncology": ["src/rules/disease/CANCER.json"]
+    },
+    "ARTRITIS": {
+      "rheumatology": ["src/rules/disease/ARTRITIS.json"]
+    },
+    "HTA_DM": {
+      "laboratories": ["src/rules/disease/HTA_DM.json"]
+    }
+  }
+}

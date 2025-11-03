@@ -1,0 +1,44 @@
+{
+  "patterns": {
+    "test_names": {
+      "patterns": [
+        {
+          "name": "vih_cd4_name",
+          "pattern": "\\b(cd4|linfocitos\\s*cd4)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {"test_name": 0},
+          "metadata": {"test_norm": "cd4"}
+        },
+        {
+          "name": "vih_carga_viral_name",
+          "pattern": "carga\\s+viral",
+          "flags": ["IGNORECASE"],
+          "groups": {"test_name": 0},
+          "metadata": {"test_norm": "carga viral"}
+        }
+      ]
+    },
+    "values": {
+      "patterns": [
+        {
+          "name": "vih_cd4_value",
+          "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>(?:c(?:e|é)l(?:ulas)?\\s*(?:/\\s*)?mm3|mm³))",
+          "flags": ["IGNORECASE"],
+          "groups": {"value": "value", "unit": "unit"}
+        },
+        {
+          "name": "vih_carga_viral_value",
+          "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>cop(?:ias)?\\s*(?:/\\s*)?ml)",
+          "flags": ["IGNORECASE"],
+          "groups": {"value": "value", "unit": "unit"}
+        },
+        {
+          "name": "vih_composite_name_value_unit",
+          "pattern": "(cd4|linfocitos\\s*cd4|carga\\s+viral).{0,30}(?P<value>\\d+(?:[.,]\\d+)?).{0,10}(?P<unit>(?:c(?:e|é)l(?:ulas)?\\s*(?:/\\s*)?mm3|mm³)|(?:cop(?:ias)?\\s*(?:/\\s*)?ml))",
+          "flags": ["IGNORECASE", "DOTALL"],
+          "groups": {"value": "value", "unit": "unit"}
+        }
+      ]
+    }
+  }
+}

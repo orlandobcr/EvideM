@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "medication",
+    "span": [
+      114,
+      123
+    ],
+    "text": "ANAMNESIS: Paciente de 55 años con diabetes mellitus tipo 2. MEDICAMENTOS: - Metformina 850 mg VO cada 12 horas - Omeprazol 20 mg VO en ayunas por 14 días EVOLUCIÓN CLÍNICA: Se observa mejoría.",
+    "attributes": {
+      "drug": "Omeprazol",
+      "dose_value": "20",
+      "dose_unit": "mg",
+      "route": "VO",
+      "frequency_value": "12",
+      "frequency_unit": "hours",
+      "frequency_normalized": "q12h",
+      "duration_value": "14",
+      "duration_unit": null
+    },
+    "confidence": 1.0,
+    "evidence": {
+      "sources": [
+        {
+          "engine": "regex",
+          "confidence": 0.95
+        }
+      ]
+    }
+  }
+]

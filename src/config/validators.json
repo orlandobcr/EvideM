@@ -1,0 +1,41 @@
+{
+  "enforce_negation_drop": true,
+  "lab_sample_before_result": true,
+  "dose_sanity": true,
+  "dose_ranges": {
+    "metotrexato": { "unit": "mg", "min": 2, "max": 50 },
+    "ibuprofeno":   { "unit": "mg", "min": 100, "max": 800 },
+    "metformina":   { "unit": "mg", "min": 250, "max": 3000 },
+    "losartan":     { "unit": "mg", "min": 25,  "max": 100 },
+    "amlodipina":   { "unit": "mg", "min": 2.5, "max": 10 }
+  },
+  "drop_med_in_allergy_context": true,
+  "flag_lab_missing_value_or_unit": true,
+  "lab_plausible_ranges": {
+    "glucosa": { "unit": "mg/dL", "min": 30, "max": 800 },
+    "hemoglobina glicosilada": { "unit": "%", "min": 3, "max": 20 },
+    "ldl colesterol": { "unit": "mg/dL", "min": 10, "max": 400 },
+    "hdl colesterol": { "unit": "mg/dL", "min": 5, "max": 150 },
+    "triglicéridos": { "unit": "mg/dL", "min": 20, "max": 2000 },
+    "creatinina": { "unit": "mg/dL", "min": 0.2, "max": 20 },
+    "sodio": { "unit": "mmol/L", "min": 90, "max": 180 },
+    "potasio": { "unit": "mmol/L", "min": 2.0, "max": 7.5 }
+  },
+  "duplicate_lab_result": true,
+  "duplicate_medication": true,
+  "interactions": [
+    { "a": "warfarina", "b": "metronidazol", "severity": "warning", "rule_name": "drug_interaction", "suggestion": "Avoid combination or monitor INR" },
+    { "a": "ibuprofeno", "b": "warfarina", "severity": "warning", "rule_name": "drug_interaction", "suggestion": "Bleeding risk; consider alternatives" }
+  ],
+  "gender_specific": {
+    "pregnancy_contraindicated_meds": ["isotretinoína", "warfarina"],
+    "male_only": ["tamsulosina"],
+    "female_only": []
+  },
+  "disease_specific": {
+    "VIH": {
+      "avoid": ["rifampicina"],
+      "caution": ["estatina"]
+    }
+  }
+}

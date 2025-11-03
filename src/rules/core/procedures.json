@@ -1,0 +1,15 @@
+{
+  "patterns": {
+    "terms": {
+      "patterns": [
+        { "name": "biopsia", "pattern": "\\b(biopsia)\\b", "flags": ["IGNORECASE"], "groups": {"proc_name": 1} },
+        { "name": "cirugia", "pattern": "\\b(cirug[íi]a|quir[úu]rgica|operaci[óo]n)\\b", "flags": ["IGNORECASE"], "groups": {"proc_name": 1} },
+        { "name": "colecistectomia", "pattern": "\\b(colecistectom[íi]a)\\b", "flags": ["IGNORECASE"], "groups": {"proc_name": 1} },
+        { "name": "cateter", "pattern": "\\b(colocaci[óo]n\\s+de\\s+cat[ée]ter)\\b", "flags": ["IGNORECASE"], "groups": {"proc_name": 1} },
+        { "name": "angioplastia", "pattern": "\\b(angioplastia(?:\\s+coronari[oa])?(?:\\s+percutanea)?)\\b", "flags": ["IGNORECASE"], "groups": {"proc_name": 1} },
+        { "name": "stent_coronario", "pattern": "\\b(angioplastia\\s+(?:con\\s+)?stent\\s+coronari[oa]|colocaci[óo]n\\s+de\\s+stent\\s+coronari[oa]|implante\\s+de\\s+stent\\s+coronari[oa])\\b", "flags": ["IGNORECASE"], "groups": {"proc_name": 1} }
+      ]
+    }
+  },
+  "exclusion_patterns": { "patterns": ["planear", "consentimiento", "a descartar"] }
+}

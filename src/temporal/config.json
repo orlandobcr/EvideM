@@ -1,0 +1,12 @@
+{
+  "before_cues": ["antes de", "previo a", "previa a", "con anterioridad a", "anterior a"],
+  "after_cues": ["después de", "despues de", "posterior a", "tras", "luego de"],
+  "overlap_cues": ["durante", "entre", "mientras"],
+  "cadence": [
+    "semanal", "quincenal", "mensual", "bimestral", "trimestral", "semestral"
+  ],
+  "anchors": [
+    "al ingreso", "al egreso", "en la epicrisis", "control", "preoperatorio", "posoperatorio"
+  ],
+  "cross_sentence_window": 0
+}

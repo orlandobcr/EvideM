@@ -1,0 +1,653 @@
+{
+  "models": [
+    {
+      "id": "ccarvajal-reyes/beto-prescripciones-medicas",
+      "roles": [
+        "ner_pharmaconer"
+      ],
+      "description": "Prescription NER on Spanish medical prescriptions (labels per model card, generic).",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "custom"
+      ],
+      "language": "Spanish",
+      "license": "unknown",
+      "benchmarks": {
+        "ner_pharmaconer": {
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 11.0,
+            "fn": 2.0
+          },
+          "loose_iou_0_5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 11.0,
+            "fn": 2.0
+          }
+        }
+      }
+    },
+    {
+      "id": "dccuchile/bert-base-spanish-wwm-uncased",
+      "roles": [
+        "mlm"
+      ],
+      "description": "BETO: Spanish BERT (uncased), general-domain encoder.",
+      "capabilities": [
+        "MLM",
+        "Encoder for downstream tasks"
+      ],
+      "labels": null,
+      "language": "Spanish",
+      "license": "unknown",
+      "benchmarks": {
+        "mlm": {
+          "top1_acc": 0.0,
+          "top5_acc": 0.0
+        }
+      }
+    },
+    {
+      "id": "es_core_news_lg",
+      "roles": [
+        "spacy"
+      ],
+      "description": "spaCy large Spanish pipeline with vectors; NER labels LOC, MISC, ORG, PER.",
+      "capabilities": [
+        "Tokenization",
+        "PoS",
+        "Morph",
+        "Parser",
+        "NER",
+        "Lemmatizer"
+      ],
+      "labels": [
+        "LOC",
+        "MISC",
+        "ORG",
+        "PER"
+      ],
+      "language": "Spanish",
+      "license": "GNU GPL 3.0",
+      "components": [
+        "tok2vec",
+        "morphologizer",
+        "parser",
+        "attribute_ruler",
+        "lemmatizer",
+        "ner"
+      ],
+      "benchmarks": {
+        "spacy": {
+          "error": "load_failed: [E050] Can't find model 'es_core_news_lg'. It doesn't seem to be a Python package or a valid path to a data directory."
+        }
+      }
+    },
+    {
+      "id": "es_dep_news_trf",
+      "roles": [
+        "spacy"
+      ],
+      "description": "spaCy transformer-based Spanish pipeline (no NER by default).",
+      "capabilities": [
+        "Transformer",
+        "Morph",
+        "Parser",
+        "Lemmatizer"
+      ],
+      "labels": [],
+      "language": "Spanish",
+      "license": "GNU GPL 3.0",
+      "components": [
+        "transformer",
+        "morphologizer",
+        "parser",
+        "attribute_ruler",
+        "lemmatizer"
+      ],
+      "benchmarks": {
+        "spacy": {
+          "error": "load_failed: [E050] Can't find model 'es_dep_news_trf'. It doesn't seem to be a Python package or a valid path to a data directory."
+        }
+      }
+    },
+    {
+      "id": "IIC/bsc-bio-ehr-es-socialdisner",
+      "roles": [
+        "ner_disease"
+      ],
+      "description": "NER (DISEASE) finetuned on SocialDisNER; reported F1 ~0.921.",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "DISO"
+      ],
+      "language": "Spanish",
+      "license": "mit",
+      "benchmarks": {
+        "ner_disease": {
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 6.0,
+            "fn": 2.5
+          },
+          "loose_iou_0_5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 6.0,
+            "fn": 2.5
+          }
+        }
+      }
+    },
+    {
+      "id": "IIC/mdeberta-v3-base-distemist",
+      "roles": [
+        "ner_disease"
+      ],
+      "description": "NER (DISEASE) finetuned on DisTEMIST; reported F1 ~0.808.",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "DISO"
+      ],
+      "language": "Spanish",
+      "license": "mit",
+      "benchmarks": {
+        "ner_disease": {
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 6.0,
+            "fn": 2.5
+          },
+          "loose_iou_0_5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 6.0,
+            "fn": 2.5
+          }
+        }
+      }
+    },
+    {
+      "id": "IIC/mdeberta-v3-base-pharmaconer",
+      "roles": [
+        "ner_pharmaconer"
+      ],
+      "description": "mDeBERTa-v3 finetuned on Pharmaconer; reported F1 ~0.922.",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "CHEM"
+      ],
+      "language": "Spanish",
+      "license": "mit",
+      "benchmarks": {
+        "ner_pharmaconer": {
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 5.0,
+            "fn": 2.0
+          },
+          "loose_iou_0_5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 5.0,
+            "fn": 2.0
+          }
+        }
+      }
+    },
+    {
+      "id": "IIC/RigoBERTa-Clinical",
+      "roles": [],
+      "description": "Encoder (XLM-RoBERTa) domain-adapted to Spanish clinical text; intended for downstream tasks.",
+      "capabilities": [
+        "Encoder"
+      ],
+      "labels": null,
+      "language": "Spanish",
+      "license": "rigoclinical-nc",
+      "benchmarks": {}
+    },
+    {
+      "id": "IIC/roberta-large-bne-caresA",
+      "roles": [
+        "text_classification_cares"
+      ],
+      "description": "CARES Area text classifier (Body, Columna, Musculoskeletal, Neuro); reported F1 ~0.992.",
+      "capabilities": [
+        "TextClassification"
+      ],
+      "labels": [
+        "Body",
+        "Columna",
+        "Musculoskeletal",
+        "Neuro"
+      ],
+      "language": "Spanish",
+      "license": "apache-2.0",
+      "benchmarks": {
+        "text_classification_cares": {
+          "accuracy": 0.0
+        }
+      }
+    },
+    {
+      "id": "IIC/xlm-roberta-large-cantemist",
+      "roles": [
+        "ner_disease"
+      ],
+      "description": "Cantemist NER (neoplasia morphology); reported F1 ~0.904.",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "MORFOLOGIA_NEOPLASIA"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {
+        "ner_disease": {
+          "strict": {
+            "precision": 0.1,
+            "recall": 0.16666666666666666,
+            "f1": 0.125,
+            "tp": 0.5,
+            "fp": 3.5,
+            "fn": 2.0
+          },
+          "loose_iou_0_5": {
+            "precision": 0.2,
+            "recall": 0.3333333333333333,
+            "f1": 0.25,
+            "tp": 1.0,
+            "fp": 3.0,
+            "fn": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "IIC/xlm-roberta-large-pharmaconer",
+      "roles": [
+        "ner_pharmaconer"
+      ],
+      "description": "NER trained on Pharmaconer (chemical/pharmacological entities).",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "CHEM"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {
+        "ner_pharmaconer": {
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 8.0,
+            "fn": 2.0
+          },
+          "loose_iou_0_5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 8.0,
+            "fn": 2.0
+          }
+        }
+      }
+    },
+    {
+      "id": "IIC/XLM_R_Galen-cantemist",
+      "roles": [
+        "ner_disease"
+      ],
+      "description": "Cantemist NER (XLM_R_Galen variant); reported F1 ~0.898.",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "MORFOLOGIA_NEOPLASIA"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {
+        "ner_disease": {
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 6.5,
+            "fn": 2.5
+          },
+          "loose_iou_0_5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 6.5,
+            "fn": 2.5
+          }
+        }
+      }
+    },
+    {
+      "id": "medspaner/bert-base-multilingual-cased-re-ct",
+      "roles": [
+        "relation_extraction"
+      ],
+      "description": "Relation extraction on Spanish clinical trials (custom RE head).",
+      "capabilities": [
+        "RelationExtraction"
+      ],
+      "labels": [
+        "various RE types (intervention, temporal, neg/spec)",
+        "custom"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {}
+    },
+    {
+      "id": "medspaner/dccuchile-bert-base-spanish-wwm-uncased-re-ct",
+      "roles": [
+        "relation_extraction"
+      ],
+      "description": "Relation extraction with Spanish BETO backbone (custom RE head).",
+      "capabilities": [
+        "RelationExtraction"
+      ],
+      "labels": [
+        "various RE types",
+        "custom"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {}
+    },
+    {
+      "id": "medspaner/roberta-es-clinical-trials-medic-attr-ner",
+      "roles": [
+        "ner_medic_attr"
+      ],
+      "description": "NER for medication attributes (Dose, Form, Route, Contraindicated).",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "Dose",
+        "Form",
+        "Route",
+        "Contraindicated"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {
+        "ner_medic_attr": {
+          "strict": {
+            "precision": 0.8333333333333333,
+            "recall": 0.8333333333333333,
+            "f1": 0.8333333333333333,
+            "tp": 3.5,
+            "fp": 1.0,
+            "fn": 1.0
+          },
+          "loose_iou_0_5": {
+            "precision": 0.9166666666666667,
+            "recall": 0.9166666666666667,
+            "f1": 0.9166666666666667,
+            "tp": 4.0,
+            "fp": 0.5,
+            "fn": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "medspaner/roberta-es-clinical-trials-neg-spec-ner",
+      "roles": [
+        "ner_neg_spec"
+      ],
+      "description": "NER for negation/speculation cues and scopes in Spanish clinical trials.",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "Neg_cue",
+        "Negated",
+        "Spec_cue",
+        "Speculated"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {
+        "ner_neg_spec": {
+          "strict": {
+            "precision": 0.7083333333333333,
+            "recall": 0.775,
+            "f1": 0.7386363636363635,
+            "tp": 3.5,
+            "fp": 1.5,
+            "fn": 1.0
+          },
+          "loose_iou_0_5": {
+            "precision": 0.7916666666666667,
+            "recall": 0.875,
+            "f1": 0.8295454545454546,
+            "tp": 4.0,
+            "fp": 1.0,
+            "fn": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "medspaner/roberta-es-clinical-trials-temporal-ner",
+      "roles": [
+        "ner_temporal"
+      ],
+      "description": "NER for temporal expressions (Age, Date, Duration, Frequency, Time).",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "Age",
+        "Date",
+        "Duration",
+        "Frequency",
+        "Time"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {
+        "ner_temporal": {
+          "strict": {
+            "precision": 0.25,
+            "recall": 0.5333333333333333,
+            "f1": 0.3356643356643357,
+            "tp": 2.0,
+            "fp": 6.0,
+            "fn": 2.0
+          },
+          "loose_iou_0_5": {
+            "precision": 0.3125,
+            "recall": 0.6333333333333333,
+            "f1": 0.4125874125874126,
+            "tp": 2.5,
+            "fp": 5.5,
+            "fn": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "medspaner/roberta-es-clinical-trials-umls-7sgs-ner",
+      "roles": [
+        "ner_umls7"
+      ],
+      "description": "NER for UMLS 7 semantic groups in Spanish clinical trials (ANAT, CHEM, DEVI, DISO, LIVB, PHYS, PROC).",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "ANAT",
+        "CHEM",
+        "DEVI",
+        "DISO",
+        "LIVB",
+        "PHYS",
+        "PROC"
+      ],
+      "language": "Spanish",
+      "license": "cc-by-nc-4.0",
+      "benchmarks": {
+        "ner_umls7": {
+          "strict": {
+            "precision": 0.35416666666666663,
+            "recall": 0.3392857142857143,
+            "f1": 0.34285714285714286,
+            "tp": 2.0,
+            "fp": 3.5,
+            "fn": 3.5
+          },
+          "loose_iou_0_5": {
+            "precision": 0.35416666666666663,
+            "recall": 0.3392857142857143,
+            "f1": 0.34285714285714286,
+            "tp": 2.0,
+            "fp": 3.5,
+            "fn": 3.5
+          }
+        }
+      }
+    },
+    {
+      "id": "PlanTL-GOB-ES/bsc-bio-ehr-es-pharmaconer",
+      "roles": [
+        "ner_medic_attr"
+      ],
+      "description": "Token classification variant; may not target medication attributes directly.",
+      "capabilities": [
+        "NER"
+      ],
+      "labels": [
+        "O",
+        "B-*/I-* (pharmaconer)",
+        "CHEM-like"
+      ],
+      "language": "Spanish",
+      "license": "unknown",
+      "benchmarks": {
+        "ner_medic_attr": {
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 2.5,
+            "fn": 4.5
+          },
+          "loose_iou_0_5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0.0,
+            "fp": 2.5,
+            "fn": 4.5
+          }
+        }
+      }
+    },
+    {
+      "id": "PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es",
+      "roles": [
+        "mlm"
+      ],
+      "description": "Longformer (4096) Spanish biomedical-clinical; long-doc MLM; gated access.",
+      "capabilities": [
+        "MLM",
+        "Long document handling"
+      ],
+      "labels": null,
+      "language": "Spanish",
+      "license": "unknown",
+      "benchmarks": {
+        "mlm": {
+          "error": "load_failed: You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es.\n401 Client Error. (Request ID: Root=1-69065629-208ed5620635c38533f45570;43885334-1ea6-4dfb-b8d2-b41dfdf916c5)\n\nCannot access gated repo for url https://huggingface.co/PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es/resolve/main/config.json.\nAccess to model PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es is restricted. You must have access to it and be authenticated to access it. Please log in."
+        }
+      }
+    },
+    {
+      "id": "PlanTL-GOB-ES/roberta-base-biomedical-clinical-es",
+      "roles": [
+        "mlm"
+      ],
+      "description": "Spanish biomedical-clinical RoBERTa (MLM), intended for fine-tuning on NER/CLS.",
+      "capabilities": [
+        "MLM",
+        "Encoder for downstream tasks"
+      ],
+      "labels": null,
+      "language": "Spanish",
+      "license": "unknown",
+      "benchmarks": {
+        "mlm": {
+          "top1_acc": 1.0,
+          "top5_acc": 1.0
+        }
+      }
+    },
+    {
+      "id": "PlanTL-GOB-ES/roberta-base-bne",
+      "roles": [
+        "mlm"
+      ],
+      "description": "PlanTL-GOB-ES roberta-base-bne (general Spanish).",
+      "capabilities": [
+        "MLM",
+        "Encoder for downstream tasks"
+      ],
+      "labels": null,
+      "language": "Spanish",
+      "license": "unknown",
+      "benchmarks": {
+        "mlm": {
+          "error": "load_failed: PlanTL-GOB-ES/roberta-base-bne does not appear to have a file named pytorch_model.bin, model.safetensors, tf_model.h5, model.ckpt or flax_model.msgpack."
+        }
+      }
+    }
+  ]
+}

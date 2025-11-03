@@ -1,0 +1,266 @@
+{
+  "roles": {
+    "mlm": {
+      "PlanTL-GOB-ES/roberta-base-biomedical-clinical-es": {
+        "top1_acc": 1.0,
+        "top5_acc": 1.0
+      },
+      "PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es": {
+        "top1_acc": 1.0,
+        "top5_acc": 1.0
+      },
+      "PlanTL-GOB-ES/roberta-base-bne": {
+        "error": "load_failed: PlanTL-GOB-ES/roberta-base-bne does not appear to have a file named pytorch_model.bin, model.safetensors, tf_model.h5, model.ckpt or flax_model.msgpack."
+      },
+      "dccuchile/bert-base-spanish-wwm-uncased": {
+        "top1_acc": 0.0,
+        "top5_acc": 0.0
+      }
+    },
+    "ner_umls7": {
+      "medspaner/roberta-es-clinical-trials-umls-7sgs-ner": {
+        "strict": {
+          "precision": 0.35416666666666663,
+          "recall": 0.3392857142857143,
+          "f1": 0.34285714285714286,
+          "tp": 2.0,
+          "fp": 3.5,
+          "fn": 3.5
+        },
+        "loose_iou_0_5": {
+          "precision": 0.35416666666666663,
+          "recall": 0.3392857142857143,
+          "f1": 0.34285714285714286,
+          "tp": 2.0,
+          "fp": 3.5,
+          "fn": 3.5
+        }
+      }
+    },
+    "ner_disease": {
+      "IIC/mdeberta-v3-base-distemist": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 6.0,
+          "fn": 2.5
+        },
+        "loose_iou_0_5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 6.0,
+          "fn": 2.5
+        }
+      },
+      "IIC/bsc-bio-ehr-es-socialdisner": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 5.5,
+          "fn": 2.5
+        },
+        "loose_iou_0_5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 5.5,
+          "fn": 2.5
+        }
+      },
+      "IIC/xlm-roberta-large-cantemist": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 15.0,
+          "fn": 2.5
+        },
+        "loose_iou_0_5": {
+          "precision": 0.038461538461538464,
+          "recall": 0.25,
+          "f1": 0.06666666666666668,
+          "tp": 0.5,
+          "fp": 14.5,
+          "fn": 2.0
+        }
+      },
+      "IIC/XLM_R_Galen-cantemist": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 4.5,
+          "fn": 2.5
+        },
+        "loose_iou_0_5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 4.5,
+          "fn": 2.5
+        }
+      }
+    },
+    "ner_pharmaconer": {
+      "IIC/xlm-roberta-large-pharmaconer": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 7.0,
+          "fn": 2.0
+        },
+        "loose_iou_0_5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 7.0,
+          "fn": 2.0
+        }
+      },
+      "IIC/mdeberta-v3-base-pharmaconer": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 5.0,
+          "fn": 2.0
+        },
+        "loose_iou_0_5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 5.0,
+          "fn": 2.0
+        }
+      },
+      "ccarvajal-reyes/beto-prescripciones-medicas": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 11.0,
+          "fn": 2.0
+        },
+        "loose_iou_0_5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 11.0,
+          "fn": 2.0
+        }
+      }
+    },
+    "ner_neg_spec": {
+      "medspaner/roberta-es-clinical-trials-neg-spec-ner": {
+        "strict": {
+          "precision": 0.7083333333333333,
+          "recall": 0.775,
+          "f1": 0.7386363636363635,
+          "tp": 3.5,
+          "fp": 1.5,
+          "fn": 1.0
+        },
+        "loose_iou_0_5": {
+          "precision": 0.7916666666666667,
+          "recall": 0.875,
+          "f1": 0.8295454545454546,
+          "tp": 4.0,
+          "fp": 1.0,
+          "fn": 0.5
+        }
+      }
+    },
+    "ner_temporal": {
+      "medspaner/roberta-es-clinical-trials-temporal-ner": {
+        "strict": {
+          "precision": 0.25,
+          "recall": 0.5333333333333333,
+          "f1": 0.3356643356643357,
+          "tp": 2.0,
+          "fp": 6.0,
+          "fn": 2.0
+        },
+        "loose_iou_0_5": {
+          "precision": 0.3125,
+          "recall": 0.6333333333333333,
+          "f1": 0.4125874125874126,
+          "tp": 2.5,
+          "fp": 5.5,
+          "fn": 1.5
+        }
+      }
+    },
+    "ner_medic_attr": {
+      "medspaner/roberta-es-clinical-trials-medic-attr-ner": {
+        "strict": {
+          "precision": 0.8333333333333333,
+          "recall": 0.8333333333333333,
+          "f1": 0.8333333333333333,
+          "tp": 3.5,
+          "fp": 1.0,
+          "fn": 1.0
+        },
+        "loose_iou_0_5": {
+          "precision": 0.9166666666666667,
+          "recall": 0.9166666666666667,
+          "f1": 0.9166666666666667,
+          "tp": 4.0,
+          "fp": 0.5,
+          "fn": 0.5
+        }
+      },
+      "PlanTL-GOB-ES/bsc-bio-ehr-es-pharmaconer": {
+        "strict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 2.5,
+          "fn": 4.5
+        },
+        "loose_iou_0_5": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 2.5,
+          "fn": 4.5
+        }
+      }
+    },
+    "text_classification_cares": {
+      "IIC/roberta-large-bne-caresA": {
+        "accuracy": 0.0
+      }
+    },
+    "relation_extraction": {
+      "note": "Skipped at runtime; models declare custom heads (BertForRelationExtraction). Requires the specific library to evaluate."
+    },
+    "spacy": {
+      "es_core_news_lg": {
+        "error": "load_failed: [E050] Can't find model 'es_core_news_lg'. It doesn't seem to be a Python package or a valid path to a data directory."
+      },
+      "es_dep_news_trf": {
+        "error": "load_failed: [E050] Can't find model 'es_dep_news_trf'. It doesn't seem to be a Python package or a valid path to a data directory."
+      }
+    }
+  },
+  "skipped": {}
+}

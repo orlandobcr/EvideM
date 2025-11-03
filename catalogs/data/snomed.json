@@ -1,0 +1,21 @@
+{
+  "hipertensión arterial": { "snomed": "38341003", "aliases": ["hipertension arterial", "hta", "hipertensión"] },
+  "diabetes mellitus tipo 2": { "snomed": "44054006", "aliases": ["dm2", "diabetes tipo 2", "diabetes mellitus 2", "diabetes t2"] },
+  "neumonía": { "snomed": "233604007", "aliases": ["neumonia", "neumonia adquirida en la comunidad", "neumonía adquirida en la comunidad", "nac"] },
+  "covid-19": { "snomed": "840539006", "aliases": ["covid", "covid19", "covid-19", "covid 19", "sars-cov-2"] },
+  "biopsia": { "snomed": "86273004", "aliases": ["procedimiento biopsia", "bx"] },
+  "colecistectomía": { "snomed": "174041007", "aliases": ["colecistectomia", "colecistectomía laparoscópica", "colecistectomia laparoscopica"] },
+  "infarto agudo de miocardio": { "snomed": "22298006", "aliases": ["iam", "infarto", "infarto miocardio"] },
+  "fibrilación auricular": { "snomed": "49436004", "aliases": ["fa", "fibrilacion auricular", "fa crónica", "fa cronica"] },
+  "insuficiencia cardiaca": { "snomed": "84114007", "aliases": ["ic", "insuficiencia cardíaca", "icc"] },
+  "asma": { "snomed": "195967001", "aliases": ["asma bronquial"] },
+  "enfermedad renal crónica": { "snomed": "709044004", "aliases": ["erc", "enfermedad renal cronica", "insuficiencia renal cronica"] },
+  "enfermedad pulmonar obstructiva crónica": { "snomed": "13645005", "aliases": ["epoc", "enfermedad pulmonar obstructiva cronica"] },
+  "accidente cerebrovascular": { "snomed": "230690007", "aliases": ["acv", "ictus", "evento cerebrovascular", "evento vascular cerebral"] },
+  "angioplastia coronaria": { "snomed": "4180007", "aliases": ["angioplastia", "angioplastia percutanea", "angioplastia coronaria percutanea", "pci", "angioplastia con stent"] },
+  "tromboembolismo pulmonar": { "snomed": "59282003", "aliases": ["tep", "embolia pulmonar"] },
+  "neumotórax": { "snomed": "233846009", "aliases": ["neumotorax"] },
+  "cardiopatía isquémica": { "snomed": "414545008", "aliases": ["enfermedad coronaria", "coronariopatía", "coronariopatia", "eci", "ci"] },
+  "trombosis venosa profunda": { "snomed": "128053003", "aliases": ["tvp", "trombosis venosa prof"] },
+  "colocación de stent coronario": { "snomed": "429619009", "aliases": ["stent coronario", "colocación de stent", "colocacion de stent", "implante de stent coronario"] }
+}

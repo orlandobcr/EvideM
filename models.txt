@@ -1,0 +1,1762 @@
+
+PlanTL - GOB - ES (RoBERTa / Longformer biomédico - clinico)	Extracción patologías, sintomás, tratamientos, procedimientos médicos,nombres de medicamentos (vocablos estándar ATC, SNOMED CT), antecedentes familiares. 	España /Barcelona Supercomputing Center	Entrenado MLM preentrenado 1B tokens de datos biomedicos clinicos, texto médico, casos clinicos, documentos clínicos reales. 	Español	NO	NO REQUIERE	VIH, Cancer, enfemedades cardiovasculares, enfermedades comunes, diagnosticos cllinicos	OPEN SOURCE	Base(110M), Longformer(110M)	Pln-GoB-ES.Futher trainning of RoBERTA models on the spanish portion of the mC4 dataset. 2022.	https://arxiv.org/pdf/2109.03570	Hugging Face plan de Gobierno: https://huggingface.co/PlanTL-GOB-ES        Hugging Face modelo base: https://huggingface.co/PlanTL-GOB-ES/roberta-base-bne
+
+
+{
+  "architectures": [
+    "RobertaForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.4.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 52000
+}
+
+
+
+XLM - ROBERTA - LARGE - Pharmaconer	Extracción de medicamentos y sustancias quimicas, identificación de patologías y B15extracción de abreviaturas biompedicas, detección de entidades farmacologicas en literatura médica	España/ Pharmaconer	Entrenado con Pharmaconer corpus, abstracs medicos en espeañol, NER biomedico, preentrenado en más de 100 idiomas	Español	si	NO REQUIERE	Medicamentos, compuestos quimicos, proteinas.	OPEN SOURCE	550M	García Subies G, Barbero Jiménez Á, Martínez Fernández P. A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. J Am Med Inform Assoc. 2024.	https://pubmed.ncbi.nlm.nih.gov/38489543/	https://huggingface.co/IIC/xlm-roberta-large-pharmaconer
+{
+  "architectures": [
+    "XLMRobertaForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "eos_token_id": 2,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "xlm-roberta",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.17.0.dev0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 250002
+}
+
+
+ BETO	Estracción de enfermedades, tratamientos, patologías, medicamentos.Puede ser reentrenadp para la Identificación de fechas, identificación de antecedentes, extracción de relaciones	Chile / Universidad de Chile	Preentreado en Corpus biomédico español(CANTeMiST, IULA, texto clínico)	Español	NO	NO REQUIERE	Oncología, enfermedades infecciosas, COVID -19	OPEN SOURCE	110M	Alonso I., Azkune G. & Agirre E. BETO, a spanish pre trained BERT model and evaluation data. Pág 1-13. 2020	https://pml4dc.github.io/iclr2020/papers/PML4DC2020_10.pdf	https://huggingface.co/dccuchile/bert-base-spanish-wwm-uncased
+{
+  "_name_or_path": "dccuchile/bert-base-spanish-wwm-uncased",
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.4.2",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 31002
+}
+
+
+
+
+beto-prescripciones-medicas
+Fine-tunning BETO for detection of entities in medical prescriptions. More models and detailes can be found in our repository. This is a fine-tuned version of bert-clinical-scratch-wl-es from PLN group @ CMM. Which is a fine-tunned version bert-base-spanish-wwm-uncased (BETO) from DCC UChile.
+
+This work is part of a project that aims to have entity recognition models on prescription data from Minsal (Chile Health Minsistry), for the MDS7201 course from Data Science MSc program at UChile. We use data from a Chilean Hospital, which is not available for public use, but we do provide the files with which we trained the models. The procedure is the following one:
+
+We use a model using regular expresions (RegEx) in order to tag around 100k unique samples from the original dataset.
+We fine-tune bert-clinical-scratch-wl-es using data tagged with the RegEx method. (5 epochs)
+We further fine-tune the model with data human tagged data (800 samples, 20 epochs).
+The data is tested on human tagged data (200 samples).
+The resulting evaluation metrics are the following ones
+
+
+ccarvajal-reyes/beto-prescripciones-medicas
+{
+  "_name_or_path": "bert-clinical-scratch-wl-es-NER-prescription-mini",
+  "architectures": [
+    "BertForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2",
+    "3": "LABEL_3",
+    "4": "LABEL_4",
+    "5": "LABEL_5",
+    "6": "LABEL_6",
+    "7": "LABEL_7",
+    "8": "LABEL_8",
+    "9": "LABEL_9",
+    "10": "LABEL_10"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "LABEL_0": 0,
+    "LABEL_1": 1,
+    "LABEL_10": 10,
+    "LABEL_2": 2,
+    "LABEL_3": 3,
+    "LABEL_4": 4,
+    "LABEL_5": 5,
+    "LABEL_6": 6,
+    "LABEL_7": 7,
+    "LABEL_8": 8,
+    "LABEL_9": 9
+  },
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.23.1",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 31002
+}
+
+
+
+
+
+
+
+PlanTL-GOB-ES/bsc-bio-ehr-es-pharmaconer
+medspaner/roberta-es-clinical-trials-medic-attr-ner
+medspaner/roberta-es-clinical-trials-temporal-ner
+
+
+{
+  "_name_or_path": "/home/leonardo/data/huggingface/bsc-bio-ehr-es",
+  "architectures": [
+    "RobertaForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "B-Dose",
+    "1": "I-Dose",
+    "2": "B-Form",
+    "3": "I-Form",
+    "4": "B-Route",
+    "5": "I-Route",
+    "6": "B-Contraindicated",
+    "7": "I-Contraindicated",
+    "8": "O"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-Contraindicated": 6,
+    "B-Dose": 0,
+    "B-Form": 2,
+    "B-Route": 4,
+    "I-Contraindicated": 7,
+    "I-Dose": 1,
+    "I-Form": 3,
+    "I-Route": 5,
+    "O": 8
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.17.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+{
+  "_name_or_path": "/gpfs/projects/bsc88/projects/bio_eval/power9/models/biomedical-clinical-swm-vocab-50k",
+  "architectures": [
+    "RobertaForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "finetuning_task": "ner",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "O",
+    "1": "B-NO_NORMALIZABLES",
+    "2": "B-NORMALIZABLES",
+    "3": "B-PROTEINAS",
+    "4": "B-UNCLEAR",
+    "5": "I-NO_NORMALIZABLES",
+    "6": "I-NORMALIZABLES",
+    "7": "I-PROTEINAS",
+    "8": "I-UNCLEAR"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-NORMALIZABLES": 2,
+    "B-NO_NORMALIZABLES": 1,
+    "B-PROTEINAS": 3,
+    "B-UNCLEAR": 4,
+    "I-NORMALIZABLES": 6,
+    "I-NO_NORMALIZABLES": 5,
+    "I-PROTEINAS": 7,
+    "I-UNCLEAR": 8,
+    "O": 0
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.10.3",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+{
+  "_name_or_path": "/home/leonardo/data/huggingface/bsc-bio-ehr-es",
+  "architectures": [
+    "RobertaForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "B-Age",
+    "1": "I-Age",
+    "2": "B-Date",
+    "3": "I-Date",
+    "4": "B-Duration",
+    "5": "I-Duration",
+    "6": "B-Frequency",
+    "7": "I-Frequency",
+    "8": "B-Time",
+    "9": "I-Time",
+    "10": "O"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-Age": 0,
+    "B-Date": 2,
+    "B-Duration": 4,
+    "B-Frequency": 6,
+    "B-Time": 8,
+    "I-Age": 1,
+    "I-Date": 3,
+    "I-Duration": 5,
+    "I-Frequency": 7,
+    "I-Time": 9,
+    "O": 10
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.17.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+
+
+
+medspaner
+/
+bert-base-multilingual-cased-re-ct-v2 
+
+like
+0
+
+Follow
+Medical Semantic Python-based Named Entity Recognizer
+5
+Transformers
+Safetensors
+Spanish
+bert
+
+License:
+cc-by-nc-4.0
+Model card
+Files and versions
+xet
+Community
+Model Card for bert-base-multilingual-cased-re-ct
+This relation extraction model extracts intervention-associated relationships, temporal relations, negation/speculation and others relevant for clinical trials.
+
+The model achieves the following results on the test set (when trained with the training and development set; results are averaged over 5 evaluation rounds):
+
+Precision: 0.84 (±0.006)
+Recall: 0.879 (±0.003)
+F1: 0.879 (±0.005)
+Accuracy: 0.917 (±0.001)
+Model description
+This model adapts the pre-trained model bert-base-multilingual-cased. It is fine-tuned to conduct relation extraction on Spanish texts about clinical trials. The model is fine-tuned on the Clinical Trials for Evidence-Based-Medicine in Spanish corpus.
+
+If you use this model, please, cite as follows:
+
+@article{campillosetal2025,
+        title = {{Benchmarking Transformer Models for Relation Extraction and Concept Normalization in a Clinical Trials Corpus}},
+        author = {Campillos-Llanos, Leonardo and Valverde-Mateos, Ana and Capllonch-Carri{\'o}n, Adri{\'a}n and Zakhir-Puig, Sof{\'i}a and Heras-Vicente, J{\'o}nathan},
+        journal = {(Under review)},
+        year={2025}
+}
+
+Intended uses & limitations
+Disclosure: This model is under development and needs to be improved. It should not be used for medical decision making without human assistance and supervision
+
+This model is intended for a generalist purpose, and may have bias and/or any other undesirable distortions.
+
+Third parties who deploy or provide systems and/or services using any of these models (or using systems based on these models) should note that it is their responsibility to mitigate the risks arising from their use. Third parties, in any event, need to comply with applicable regulations, including regulations concerning the use of artificial intelligence.
+
+The owner or creator of the models will in no event be liable for any results arising from the use made by third parties of these models.
+
+Descargo de responsabilidad: Esta herramienta se encuentra en desarrollo y no debe ser empleada para la toma de decisiones médicas
+
+La finalidad de este modelo es generalista, y se advierte que puede tener sesgos y/u otro tipo de distorsiones indeseables.
+
+Terceras partes que desplieguen o proporcionen sistemas y/o servicios usando alguno de estos modelos (o utilizando sistemas basados en estos modelos) han tener presente que es su responsabilidad abordar y minimizar los riesgos derivados de su uso. Las terceras partes, en cualquier circunstancia, deben cumplir con la normativa aplicable, incluyendo la normativa que concierne al uso de la inteligencia artificial.
+
+El propietario o creador de los modelos de ningún modo será responsable de los resultados derivados del uso que las terceras partes hagan de estos modelos.
+
+Training and evaluation data
+The data used for fine-tuning are the Clinical Trials for Evidence-Based-Medicine in Spanish corpus version 3 (annotated with semantic relationships). It is a collection of 1200 texts about clinical trials studies and clinical trials announcements:
+
+500 abstracts from journals published under a Creative Commons license, e.g. available in PubMed or the Scientific Electronic Library Online (SciELO)
+700 clinical trials announcements published in the European Clinical Trials Register and Repositorio Español de Estudios Clínicos
+The CT-EBM-ES resource (version 1) can be cited as follows:
+
+{
+  "_name_or_path": "bert-base-multilingual-cased",
+  "architectures": [
+    "BertForRelationExtraction"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.42.4",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 119619
+}
+
+
+
+
+medspaner
+/
+roberta-es-clinical-trials-neg-spec-ner 
+
+like
+0
+
+Follow
+Medical Semantic Python-based Named Entity Recognizer
+5
+Token Classification
+Transformers
+PyTorch
+roberta
+Generated from Trainer
+
+License:
+cc-by-nc-4.0
+Model card
+Files and versions
+xet
+Community
+1
+roberta-es-clinical-trials-neg-spec-ner
+This named entity recognition model detects negation and speculation entities, and negated and speculated concepts:
+
+Neg_cue: negation cue (e.g. no, sin)
+Negated: negated entity or event (e.g. sin dolor)
+Spec_cue: speculation cue (e.g. posiblemente)
+Speculated: speculated entity or event (e.g. posiblemente sobreviva)
+The model achieves the following results on the test set (when trained with the training and development set; results are averaged over 5 evaluation rounds):
+
+Precision: 0.855 (±0.005)
+Recall: 0.864 (±0.008)
+F1: 0.859 (±0.006)
+Accuracy: 0.986 (±0.001)
+
+
+
+{
+  "_name_or_path": "/home/leonardo/data/huggingface/bsc-bio-ehr-es",
+  "architectures": [
+    "RobertaForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "B-Neg_cue",
+    "1": "I-Neg_cue",
+    "2": "B-Spec_cue",
+    "3": "I-Spec_cue",
+    "4": "B-Negated",
+    "5": "I-Negated",
+    "6": "B-Speculated",
+    "7": "I-Speculated",
+    "8": "O"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-Neg_cue": 0,
+    "B-Negated": 4,
+    "B-Spec_cue": 2,
+    "B-Speculated": 6,
+    "I-Neg_cue": 1,
+    "I-Negated": 5,
+    "I-Spec_cue": 3,
+    "I-Speculated": 7,
+    "O": 8
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.17.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+
+
+
+
+
+
+
+
+
+medspaner
+/
+roberta-es-clinical-trials-umls-7sgs-ner 
+
+like
+2
+
+Follow
+Medical Semantic Python-based Named Entity Recognizer
+5
+Token Classification
+Transformers
+PyTorch
+roberta
+Generated from Trainer
+
+License:
+cc-by-nc-4.0
+Model card
+Files and versions
+xet
+Community
+1
+roberta-es-clinical-trials-umls-7sgs-ner
+This medical named entity recognition model detects 7 types of semantic groups from the Unified Medical Language System (UMLS) (Bodenreider 2004):
+
+ANAT: body parts and anatomy (e.g. garganta, 'throat')
+CHEM: chemical entities and pharmacological substances (e.g. aspirina,'aspirin')
+DEVI: medical devices (e.g. catéter, 'catheter')
+DISO: pathologic conditions (e.g. dolor, 'pain')
+LIVB: living beings (e.g. paciente, 'patient')
+PHYS: physiological processes (e.g. respiración, 'breathing')
+PROC: diagnostic and therapeutic procedures, laboratory analyses and medical research activities (e.g. cirugía, 'surgery')
+The model achieves the following results on the test set (when trained with the training and development set; results are averaged over 5 evaluation rounds):
+
+Precision: 0.878 (±0.003)
+Recall: 0.894 (±0.003)
+F1: 0.886 (±0.002)
+Accuracy: 0.961 (±0.001)
+
+
+
+{
+  "_name_or_path": "/home/leonardo/data/huggingface/bsc-bio-ehr-es",
+  "architectures": [
+    "RobertaForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "B-ANAT",
+    "1": "I-ANAT",
+    "2": "B-CHEM",
+    "3": "I-CHEM",
+    "4": "B-DEVI",
+    "5": "I-DEVI",
+    "6": "B-DISO",
+    "7": "I-DISO",
+    "8": "B-LIVB",
+    "9": "I-LIVB",
+    "10": "B-PHYS",
+    "11": "I-PHYS",
+    "12": "B-PROC",
+    "13": "I-PROC",
+    "14": "O"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-ANAT": 0,
+    "B-CHEM": 2,
+    "B-DEVI": 4,
+    "B-DISO": 6,
+    "B-LIVB": 8,
+    "B-PHYS": 10,
+    "B-PROC": 12,
+    "I-ANAT": 1,
+    "I-CHEM": 3,
+    "I-DEVI": 5,
+    "I-DISO": 7,
+    "I-LIVB": 9,
+    "I-PHYS": 11,
+    "I-PROC": 13,
+    "O": 14
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.17.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+
+
+
+
+medspaner
+/
+dccuchile-bert-base-spanish-wwm-uncased-re-ct 
+
+like
+0
+
+Follow
+Medical Semantic Python-based Named Entity Recognizer
+5
+Transformers
+Safetensors
+Spanish
+bert
+
+License:
+cc-by-nc-4.0
+Model card
+Files and versions
+xet
+Community
+Model Card for dccuchile-bert-base-spanish-wwm-uncased-re-ct
+This relation extraction model extracts intervention-associated relationships, temporal relations, negation/speculation and others relevant for clinical trials.
+
+The model achieves the following results on the test set (when trained with the training and development set; results are averaged over 5 evaluation rounds):
+
+Precision: 0.868 (±0.009)
+Recall: 0.857 (±0.006)
+F1: 0.862 (±0.006)
+Accuracy: 0.907 (±0.003)
+Model description
+This model adapts the pre-trained model bert-base-spanish-wwm-uncased. It is fine-tuned to conduct relation extraction on Spanish texts about clinical trials. The model is fine-tuned on the Clinical Trials for Evidence-Based-Medicine in Spanish corpus.
+
+If you use this model, please, cite as follows:
+
+@article{campillosetal2025,
+        title = {{Benchmarking Transformer Models for Relation Extraction and Concept Normalization in a Clinical Trials Corpus}},
+        author = {Campillos-Llanos, Leonardo and Valverde-Mateos, Ana and Capllonch-Carri{\'o}n, Adri{\'a}n and Zakhir-Puig, Sof{\'i}a and Heras-Vicente, J{\'o}nathan},
+        journal = {(Under review)},
+        year={2025}
+}
+
+Intended uses & limitations
+Disclosure: This model is under development and needs to be improved. It should not be used for medical decision making without human assistance and supervision
+
+This model is intended for a generalist purpose, and may have bias and/or any other undesirable distortions.
+
+Third parties who deploy or provide systems and/or services using any of these models (or using systems based on these models) should note that it is their responsibility to mitigate the risks arising from their use. Third parties, in any event, need to comply with applicable regulations, including regulations concerning the use of artificial intelligence.
+
+The owner or creator of the models will in no event be liable for any results arising from the use made by third parties of these models.
+
+Descargo de responsabilidad: Esta herramienta se encuentra en desarrollo y no debe ser empleada para la toma de decisiones médicas
+
+La finalidad de este modelo es generalista, y se advierte que puede tener sesgos y/u otro tipo de distorsiones indeseables.
+
+Terceras partes que desplieguen o proporcionen sistemas y/o servicios usando alguno de estos modelos (o utilizando sistemas basados en estos modelos) han tener presente que es su responsabilidad abordar y minimizar los riesgos derivados de su uso. Las terceras partes, en cualquier circunstancia, deben cumplir con la normativa aplicable, incluyendo la normativa que concierne al uso de la inteligencia artificial.
+
+El propietario o creador de los modelos de ningún modo será responsable de los resultados derivados del uso que las terceras partes hagan de estos modelos.
+
+Training and evaluation data
+The data used for fine-tuning are the Clinical Trials for Evidence-Based-Medicine in Spanish corpus version 3 (annotated with semantic relationships). It is a collection of 1200 texts about clinical trials studies and clinical trials announcements:
+
+500 abstracts from journals published under a Creative Commons license, e.g. available in PubMed or the Scientific Electronic Library Online (SciELO)
+700 clinical trials announcements published in the European Clinical Trials Register and Repositorio Español de Estudios Clínicos
+
+
+
+{
+  "_name_or_path": "dccuchile/bert-base-spanish-wwm-uncased",
+  "architectures": [
+    "BertForRelationExtraction"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.42.4",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 31094
+}
+
+
+
+
+
+IIC
+/
+mdeberta-v3-base-pharmaconer 
+
+like
+0
+
+Follow
+Instituto de Ingeniería del Conocimiento
+68
+Token Classification
+Transformers
+PyTorch
+Safetensors
+
+PlanTL-GOB-ES/pharmaconer
+Spanish
+deberta-v2
+text-classification
+biomedical
+clinical
+spanish
+mdeberta-v3-base
+Eval Results
+
+License:
+mit
+Model card
+Files and versions
+xet
+Community
+1
+mdeberta-v3-base-pharmaconer
+This model is a finetuned version of mdeberta-v3-base for the pharmaconer dataset used in a benchmark in the paper A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. The model has a F1 of 0.922
+
+Please refer to the original publication for more information.
+
+Parameters used
+parameter	Value
+batch size	32
+learning rate	1e-05
+classifier dropout	0
+warmup ratio	0
+warmup steps	0
+weight decay	0
+optimizer	AdamW
+epochs	10
+early stopping patience	3
+
+
+{
+  "_name_or_path": "microsoft/mdeberta-v3-base-32-1e-05-0-pharmaconer_best",
+  "architectures": [
+    "DebertaV2ForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2",
+    "3": "LABEL_3",
+    "4": "LABEL_4",
+    "5": "LABEL_5",
+    "6": "LABEL_6",
+    "7": "LABEL_7",
+    "8": "LABEL_8"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-NORMALIZABLES": 2,
+    "B-NO_NORMALIZABLES": 1,
+    "B-PROTEINAS": 3,
+    "B-UNCLEAR": 4,
+    "I-NORMALIZABLES": 6,
+    "I-NO_NORMALIZABLES": 5,
+    "I-PROTEINAS": 7,
+    "I-UNCLEAR": 8,
+    "O": 0
+  },
+  "layer_norm_eps": 1e-07,
+  "max_position_embeddings": 512,
+  "max_relative_positions": -1,
+  "model_type": "deberta-v2",
+  "norm_rel_ebd": "layer_norm",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 0,
+  "pooler_dropout": 0,
+  "pooler_hidden_act": "gelu",
+  "pooler_hidden_size": 768,
+  "pos_att_type": [
+    "p2c",
+    "c2p"
+  ],
+  "position_biased_input": false,
+  "position_buckets": 256,
+  "relative_attention": true,
+  "share_att_key": true,
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 0,
+  "vocab_size": 251000
+}
+
+
+
+
+
+
+IIC
+/
+roberta-large-bne-caresA 
+
+like
+0
+
+Follow
+Instituto de Ingeniería del Conocimiento
+68
+Text Classification
+Transformers
+PyTorch
+Safetensors
+
+chizhikchi/CARES
+Spanish
+roberta
+biomedical
+clinical
+spanish
+roberta-large-bne
+Eval Results
+
+License:
+apache-2.0
+Model card
+Files and versions
+xet
+Community
+1
+roberta-large-bne-caresA
+This model is a finetuned version of roberta-large-bne for the Cares Area dataset used in a benchmark in the paper A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. The model has a F1 of 0.992
+
+Please refer to the original publication for more information.
+
+Parameters used
+parameter	Value
+batch size	32
+learning rate	4e-05
+classifier dropout	0.2
+warmup ratio	0
+warmup steps	0
+weight decay	0
+optimizer	AdamW
+epochs	10
+early stopping patience	3
+
+
+
+{
+  "_name_or_path": "PlanTL-GOB-ES/roberta-large-bne-32-4e-05-0.2-caresA_best",
+  "architectures": [
+    "RobertaForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.0,
+  "bos_token_id": 0,
+  "classifier_dropout": 0.2,
+  "eos_token_id": 2,
+  "finetuning_task": "sentiment-analysis",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.0,
+  "hidden_size": 1024,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2",
+    "3": "LABEL_3"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "label2id": {
+    "Body": 0,
+    "Columna": 1,
+    "Musculoskeletal": 2,
+    "Neuro": 3
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "problem_type": "multi_label_classification",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+
+
+
+
+IIC/xlm-roberta-large-cantemist 
+
+xlm-roberta-large-cantemist
+This model is a finetuned version of xlm-roberta-large for the cantemist dataset used in a benchmark in the paper A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. The model has a F1 of 0.904
+
+Please refer to the original publication for more information.
+
+Parameters used
+
+
+{
+  "_name_or_path": "xlm-roberta-large-16-2e-05-0.1-cantemist_best",
+  "architectures": [
+    "XLMRobertaForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": 0.1,
+  "eos_token_id": 2,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "id2label": {
+    "0": "O",
+    "1": "B-MORFOLOGIA_NEOPLASIA",
+    "2": "I-MORFOLOGIA_NEOPLASIA"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "label2id": {
+    "B-MORFOLOGIA_NEOPLASIA": 1,
+    "I-MORFOLOGIA_NEOPLASIA": 2,
+    "O": 0
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "xlm-roberta",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 250002
+}
+
+
+
+
+
+
+
+IIC/mdeberta-v3-base-distemist
+
+mdeberta-v3-base-distemist
+This model is a finetuned version of mdeberta-v3-base for the distemist dataset used in a benchmark in the paper A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. The model has a F1 of 0.808
+
+
+
+{
+  "_name_or_path": "microsoft/mdeberta-v3-base-16-3e-05-0.2-distemist_best",
+  "architectures": [
+    "DebertaV2ForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-ENFERMEDAD": 0,
+    "I-ENFERMEDAD": 1,
+    "O": 2
+  },
+  "layer_norm_eps": 1e-07,
+  "max_position_embeddings": 512,
+  "max_relative_positions": -1,
+  "model_type": "deberta-v2",
+  "norm_rel_ebd": "layer_norm",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 0,
+  "pooler_dropout": 0,
+  "pooler_hidden_act": "gelu",
+  "pooler_hidden_size": 768,
+  "pos_att_type": [
+    "p2c",
+    "c2p"
+  ],
+  "position_biased_input": false,
+  "position_buckets": 256,
+  "relative_attention": true,
+  "share_att_key": true,
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 0,
+  "vocab_size": 251000
+}
+
+
+
+IIC/XLM_R_Galen-cantemist
+
+XLM_R_Galen-cantemist
+This model is a finetuned version of XLM_R_Galen for the cantemist dataset used in a benchmark in the paper A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. The model has a F1 of 0.898
+
+
+{
+  "_name_or_path": "models/XLM_R_Galen-16-4e-05-0-cantemist_best",
+  "architectures": [
+    "XLMRobertaForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": 0,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-MORFOLOGIA_NEOPLASIA": 1,
+    "I-MORFOLOGIA_NEOPLASIA": 2,
+    "O": 0
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "xlm-roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 250002
+}
+
+
+
+
+
+IIC/xlm-roberta-large-caresC
+
+
+xlm-roberta-large-caresC
+This model is a finetuned version of xlm-roberta-large for the Cares Chapters dataset used in a benchmark in the paper A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. The model has a F1 of 0.847
+
+Please refer to the original publication for more information.
+
+
+{
+  "_name_or_path": "xlm-roberta-large-32-3e-05-0-caresC_best",
+  "architectures": [
+    "XLMRobertaForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": 0.0,
+  "eos_token_id": 2,
+  "finetuning_task": "sentiment-analysis",
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2",
+    "3": "LABEL_3",
+    "4": "LABEL_4",
+    "5": "LABEL_5",
+    "6": "LABEL_6",
+    "7": "LABEL_7",
+    "8": "LABEL_8",
+    "9": "LABEL_9",
+    "10": "LABEL_10",
+    "11": "LABEL_11",
+    "12": "LABEL_12",
+    "13": "LABEL_13",
+    "14": "LABEL_14",
+    "15": "LABEL_15"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "label2id": {
+    "1": 0,
+    "10": 7,
+    "11": 8,
+    "12": 9,
+    "13": 10,
+    "14": 11,
+    "17": 12,
+    "18": 13,
+    "19": 14,
+    "2": 1,
+    "21": 15,
+    "4": 2,
+    "6": 3,
+    "7": 4,
+    "8": 5,
+    "9": 6
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "xlm-roberta",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "problem_type": "multi_label_classification",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 250002
+}
+
+
+
+
+
+IIC/bert-base-spanish-wwm-cased-ehealth_kd
+
+bert-base-spanish-wwm-cased-ehealth_kd
+This model is a finetuned version of bert-base-spanish-wwm-cased for the eHealth-KD dataset used in a benchmark in the paper A comparative analysis of Spanish Clinical encoder-based models on NER and classification tasks. The model has a F1 of 0.843
+
+{
+  "_name_or_path": "dccuchile/bert-base-spanish-wwm-cased-64-4e-05-0.2-ehealth_kd_best",
+  "architectures": [
+    "BertForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": 0.2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2",
+    "3": "LABEL_3",
+    "4": "LABEL_4",
+    "5": "LABEL_5",
+    "6": "LABEL_6",
+    "7": "LABEL_7"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-Action": 0,
+    "B-Concept": 2,
+    "B-Predicate": 5,
+    "B-Reference": 7,
+    "I-Action": 1,
+    "I-Concept": 3,
+    "I-Predicate": 6,
+    "O": 4
+  },
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 31002
+}
+
+
+
+
+
+IIC/bsc-bio-ehr-es-socialdisner
+
+bsc-bio-ehr-es-socialdisner
+This model is a finetuned version of bsc-bio-ehr-es for the socialdisner dataset used in a benchmark in the paper TODO. The model has a F1 of 0.921
+
+Please refer to the original publication for more information TODO LINK
+
+
+
+{
+  "_name_or_path": "PlanTL-GOB-ES/bsc-bio-ehr-es-16-4e-05-0-socialdisner_best",
+  "architectures": [
+    "RobertaForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": 0,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-ENFERMEDAD": 0,
+    "I-ENFERMEDAD": 1,
+    "O": 2
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.1",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+
+
+
+IIC/RigoBERTa-Clinical
+
+RigoBERTa Clinical is a state-of-the-art clinical encoder language model for Spanish, developed through domain-adaptive pretraining on the largest publicly available Spanish clinical corpus, ClinText-SP. This model significantly improves performance on multiple clinical NLP benchmarks while offering robust language understanding in the clinical domain.
+
+Model Details
+Model Description
+RigoBERTa Clinical was built by further pretraining the general-purpose RigoBERTa 2 on a meticulously curated clinical corpus. The pretraining leverages masked language modeling (MLM) to adapt the model’s linguistic knowledge to the Spanish clinical domain.
+
+Developed by: IIC
+Model type: Encoder
+Language(s) (NLP): Spanish
+License: rigoclinical-nc (permissive Non Commercial)
+Finetuned from model: RigoBERTa 2
+
+RigoBERTa Clinical is designed for:
+
+Clinical text understanding in Spanish.
+Applications in healthcare NLP tasks such as clinical note classification, entity recognition in clinical texts, and related downstream tasks.
+Research and development purposes, including benchmarking and further model adaptation.
+
+
+
+Limitations & Caveats
+Domain Specificity: Although highly effective for Spanish clinical texts, the model may not generalize to other domains or languages.
+Data Biases: ClinText-SP, while the largest corpus available, may contain biases due to source selection and the inherent limitations of public clinical data.
+Operational Cost: Despite being an encoder-based model with relatively lower computational costs compared to generative LLMs, deployment in resource-constrained settings should be carefully evaluated.
+
+
+{
+  "_name_or_path": "IIC/RigoBERTa-Clinical",
+  "architectures": [
+    "XLMRobertaModel"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 4096,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "xlm-roberta",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "output_past": true,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.46.1",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 250002
+}
+
+
+
+
+PlanTL-GOB-ES/roberta-base-biomedical-clinical-es
+
+Biomedical-clinical language model for Spanish
+Table of contents
+Click to expand
+Model description
+Biomedical pretrained language model for Spanish. This model is a RoBERTa-based model trained on a biomedical-clinical corpus in Spanish collected from several sources.
+
+Intended uses and limitations
+The model is ready-to-use only for masked language modelling to perform the Fill Mask task (try the inference API or read the next section). However, it is intended to be fine-tuned on downstream tasks such as Named Entity Recognition or Text Classification.
+
+How to use
+from transformers import AutoTokenizer, AutoModelForMaskedLM
+tokenizer = AutoTokenizer.from_pretrained("BSC-TeMU/roberta-base-biomedical-es")
+model = AutoModelForMaskedLM.from_pretrained("BSC-TeMU/roberta-base-biomedical-es")
+from transformers import pipeline
+unmasker = pipeline('fill-mask', model="BSC-TeMU/roberta-base-biomedical-es")
+unmasker("El único antecedente personal a reseñar era la <mask> arterial.")
+
+# Output
+[
+  {
+    "sequence": " El único antecedente personal a reseñar era la hipertensión arterial.",
+    "score": 0.9855039715766907,
+    "token": 3529,
+    "token_str": " hipertensión"
+  },
+  {
+    "sequence": " El único antecedente personal a reseñar era la diabetes arterial.",
+    "score": 0.0039140828885138035,
+    "token": 1945,
+    "token_str": " diabetes"
+  },
+  {
+    "sequence": " El único antecedente personal a reseñar era la hipotensión arterial.",
+    "score": 0.002484665485098958,
+    "token": 11483,
+    "token_str": " hipotensión"
+  },
+  {
+    "sequence": " El único antecedente personal a reseñar era la Hipertensión arterial.",
+    "score": 0.0023484621196985245,
+    "token": 12238,
+    "token_str": " Hipertensión"
+  },
+  {
+    "sequence": " El único antecedente personal a reseñar era la presión arterial.",
+    "score": 0.0008009297889657319,
+    "token": 2267,
+    "token_str": " presión"
+  }
+]
+
+Limitations and bias
+At the time of submission, no measures have been taken to estimate the bias embedded in the model. However, we are well aware that our models may be biased since the corpora have been collected using crawling techniques on multiple web sources. We intend to conduct research in these areas in the future, and if completed, this model card will be updated.
+
+
+{
+  "architectures": [
+    "RobertaForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.4.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 52000
+}
+
+
+
+
+
+
+
+PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es
+
+Model description
+The longformer-base-4096-biomedical-clinical-es is the Longformer version of the roberta-base-biomedical-clinical-es model. The model started from the roberta-base-biomedical-clinical-es checkpoint and was pretrained for MLM on long documents from our biomedical and clinical corpora.
+
+Longformer uses a combination of sliding window (local) attention and global attention. Global attention is user-configured based on the task to allow the model to learn task-specific representations. Please refer to the original paper for more details on how to set global attention.
+
+For more details about the corpus, the pretraining, and the evaluation, check the official repository.
+
+Intended uses and limitations
+The longformer-base-4096-biomedical-clinical-es model is ready-to-use only for masked language modeling to perform the Fill Mask task (try the inference API or read the next section). However, it is intended to be fine-tuned on non-generative downstream tasks such as Question Answering, Text Classification, or Named Entity Recognition.
+
+How to use
+Here is how to use this model:
+
+from transformers import AutoModelForMaskedLM
+from transformers import AutoTokenizer, FillMaskPipeline
+from pprint import pprint
+tokenizer_hf = AutoTokenizer.from_pretrained('PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es')
+model = AutoModelForMaskedLM.from_pretrained('PlanTL-GOB-ES/longformer-base-4096-biomedical-clinical-es')
+model.eval()
+pipeline = FillMaskPipeline(model, tokenizer_hf)
+text = f"El único antecedente personal a reseñar era la <mask> arterial."
+res_hf = pipeline(text)
+pprint([r['token_str'] for r in res_hf])
+
+Limitations and bias
+At the time of submission, no measures have been taken to estimate the bias embedded in the model. However, we are well aware that our models may be biased since the corpora have been collected using crawling techniques on multiple web sources. We intend to conduct research in these areas in the future, and if completed, this model card will be updated.
+
+Training
+The training corpus is composed of several biomedical corpora in Spanish, collected from publicly available corpora and crawlers, and a real-world clinical corpus collected from more than 278K clinical documents and notes. To obtain a high-quality training corpus while retaining the idiosyncrasies of the clinical language, a cleaning pipeline has been applied only to the biomedical corpora, keeping the clinical corpus uncleaned. Essentially, the cleaning operations used are:
+
+data parsing in different formats
+sentence splitting
+language detection
+filtering of ill-formed sentences
+deduplication of repetitive contents
+keep the original document boundaries
+Then, the biomedical corpora are concatenated and further global deduplication among the biomedical corpora have been applied. Eventually, the clinical corpus is concatenated to the cleaned biomedical corpus resulting in a medium-size biomedical-clinical corpus for Spanish composed of more than 1B tokens. The table below shows some basic statistics of the individual cleaned corpora:
+
+Name	No. tokens	Description
+Medical crawler	745,705,946	Crawler of more than 3,000 URLs belonging to Spanish biomedical and health domains.
+Clinical cases misc.	102,855,267	A miscellany of medical content, essentially clinical cases. Note that a clinical case report is a scientific publication where medical practitioners share patient cases and it is different from a clinical note or document.
+Clinical notes/documents	91,250,080	Collection of more than 278K clinical documents, including discharge reports, clinical course notes and X-ray reports, for a total of 91M tokens.
+Scielo	60,007,289	Publications written in Spanish crawled from the Spanish SciELO server in 2017.
+BARR2_background	24,516,442	Biomedical Abbreviation Recognition and Resolution (BARR2) containing Spanish clinical case study sections from a variety of clinical disciplines.
+Wikipedia_life_sciences	13,890,501	Wikipedia articles crawled 04/01/2021 with the Wikipedia API python library starting from the "Ciencias_de_la_vida" category up to a maximum of 5 subcategories. Multiple links to the same articles are then discarded to avoid repeating content.
+Patents	13,463,387	Google Patent in Medical Domain for Spain (Spanish). The accepted codes (Medical Domain) for Json files of patents are: "A61B", "A61C","A61F", "A61H", "A61K", "A61L","A61M", "A61B", "A61P".
+EMEA	5,377,448	Spanish-side documents extracted from parallel corpora made out of PDF documents from the European Medicines Agency.
+mespen_Medline	4,166,077	Spanish-side articles extracted from a collection of Spanish-English parallel corpus consisting of biomedical scientific literature. The collection of parallel resources are aggregated from the MedlinePlus source.
+PubMed	1,858,966	Open-access articles from the PubMed repository crawled in 2017.
+
+
+
+
+{
+  "_name_or_path": "longformer-base-bne-4096",
+  "architectures": [
+    "LongformerForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "attention_window": [
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512
+  ],
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 4098,
+  "model_type": "longformer",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "sep_token_id": 2,
+  "torch_dtype": "float32",
+  "transformers_version": "4.20.1",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+
+medspaner/roberta-es-clinical-trials-neg-spec-ner
+
+
+roberta-es-clinical-trials-neg-spec-ner
+This named entity recognition model detects negation and speculation entities, and negated and speculated concepts:
+
+Neg_cue: negation cue (e.g. no, sin)
+Negated: negated entity or event (e.g. sin dolor)
+Spec_cue: speculation cue (e.g. posiblemente)
+Speculated: speculated entity or event (e.g. posiblemente sobreviva)
+The model achieves the following results on the test set (when trained with the training and development set; results are averaged over 5 evaluation rounds):
+
+Precision: 0.855 (±0.005)
+Recall: 0.864 (±0.008)
+F1: 0.859 (±0.006)
+Accuracy: 0.986 (±0.001)
+
+
+
+{
+  "_name_or_path": "/home/leonardo/data/huggingface/bsc-bio-ehr-es",
+  "architectures": [
+    "RobertaForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "B-Neg_cue",
+    "1": "I-Neg_cue",
+    "2": "B-Spec_cue",
+    "3": "I-Spec_cue",
+    "4": "B-Negated",
+    "5": "I-Negated",
+    "6": "B-Speculated",
+    "7": "I-Speculated",
+    "8": "O"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-Neg_cue": 0,
+    "B-Negated": 4,
+    "B-Spec_cue": 2,
+    "B-Speculated": 6,
+    "I-Neg_cue": 1,
+    "I-Negated": 5,
+    "I-Spec_cue": 3,
+    "I-Speculated": 7,
+    "O": 8
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.17.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+
+
+medspaner/roberta-es-clinical-trials-umls-7sgs-ner
+
+oberta-es-clinical-trials-umls-7sgs-ner
+This medical named entity recognition model detects 7 types of semantic groups from the Unified Medical Language System (UMLS) (Bodenreider 2004):
+
+ANAT: body parts and anatomy (e.g. garganta, 'throat')
+CHEM: chemical entities and pharmacological substances (e.g. aspirina,'aspirin')
+DEVI: medical devices (e.g. catéter, 'catheter')
+DISO: pathologic conditions (e.g. dolor, 'pain')
+LIVB: living beings (e.g. paciente, 'patient')
+PHYS: physiological processes (e.g. respiración, 'breathing')
+PROC: diagnostic and therapeutic procedures, laboratory analyses and medical research activities (e.g. cirugía, 'surgery')
+The model achieves the following results on the test set (when trained with the training and development set; results are averaged over 5 evaluation rounds):
+
+Precision: 0.878 (±0.003)
+Recall: 0.894 (±0.003)
+F1: 0.886 (±0.002)
+Accuracy: 0.961 (±0.001)
+
+
+{
+  "_name_or_path": "/home/leonardo/data/huggingface/bsc-bio-ehr-es",
+  "architectures": [
+    "RobertaForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "classifier_dropout": null,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "B-ANAT",
+    "1": "I-ANAT",
+    "2": "B-CHEM",
+    "3": "I-CHEM",
+    "4": "B-DEVI",
+    "5": "I-DEVI",
+    "6": "B-DISO",
+    "7": "I-DISO",
+    "8": "B-LIVB",
+    "9": "I-LIVB",
+    "10": "B-PHYS",
+    "11": "I-PHYS",
+    "12": "B-PROC",
+    "13": "I-PROC",
+    "14": "O"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "B-ANAT": 0,
+    "B-CHEM": 2,
+    "B-DEVI": 4,
+    "B-DISO": 6,
+    "B-LIVB": 8,
+    "B-PHYS": 10,
+    "B-PROC": 12,
+    "I-ANAT": 1,
+    "I-CHEM": 3,
+    "I-DEVI": 5,
+    "I-DISO": 7,
+    "I-LIVB": 9,
+    "I-PHYS": 11,
+    "I-PROC": 13,
+    "O": 14
+  },
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.17.0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50262
+}
+
+
+
+medspaner/bert-base-multilingual-cased-re-ct
+
+
+Model Card for bert-base-multilingual-cased-re-ct
+This relation extraction model extracts intervention-associated relationships, temporal relations, negation/speculation and others relevant for clinical trials.
+
+The model achieves the following results on the test set (when trained with the training and development set; results are averaged over 5 evaluation rounds):
+
+Precision: 0.84 (±0.006)
+Recall: 0.879 (±0.003)
+F1: 0.879 (±0.005)
+Accuracy: 0.917 (±0.001)
+Model description
+This model adapts the pre-trained model bert-base-multilingual-cased. It is fine-tuned to conduct relation extraction on Spanish texts about clinical trials. The model is fine-tuned on the Clinical Trials for Evidence-Based-Medicine in Spanish corpus.
+
+{
+  "_name_or_path": "bert-base-multilingual-cased",
+  "architectures": [
+    "BertForRelationExtraction"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "directionality": "bidi",
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 0,
+  "pooler_fc_size": 768,
+  "pooler_num_attention_heads": 12,
+  "pooler_num_fc_layers": 3,
+  "pooler_size_per_head": 128,
+  "pooler_type": "first_token_transform",
+  "position_embedding_type": "absolute",
+  "torch_dtype": "float32",
+  "transformers_version": "4.42.4",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 119639
+}

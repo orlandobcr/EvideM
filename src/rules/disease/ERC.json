@@ -1,0 +1,22 @@
+{
+  "patterns": {
+    "labs": {
+      "patterns": [
+        {
+          "name": "tfg_egfr",
+          "pattern": "\\b(tf(?:g)?|e?gfr)\\b.*?(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>ml\\s*/\\s*min)",
+          "flags": ["IGNORECASE"],
+          "groups": {"test_name": 0, "value": "value", "unit": "unit"},
+          "metadata": {"test_norm": "tfg"}
+        },
+        {
+          "name": "albuminuria_ratio",
+          "pattern": "\\b(albu(?:minur[íi]a)|uacr|acr)\\b.*?(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg\\s*/\\s*g)",
+          "flags": ["IGNORECASE"],
+          "groups": {"test_name": 0, "value": "value", "unit": "unit"},
+          "metadata": {"test_norm": "albuminuria"}
+        }
+      ]
+    }
+  }
+}

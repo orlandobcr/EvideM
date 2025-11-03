@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Cancer-specific extraction patterns for Colombian clinical texts",
+    "last_updated": "2024-01-01",
+    "disease": "CANCER"
+  },
+  "cancer_types": {
+    "breast_cancer": {
+      "icd10_codes": ["C500", "C501", "C502", "C503", "C504", "C505", "C506", "C508", "C509", "D050", "D051", "D057", "D059"],
+      "patterns": [
+        {
+          "name": "breast_cancer_terms",
+          "pattern": "\\b(?:c[áa]ncer\\s+de\\s+mama|carcinoma\\s+(?:ductal|lobulillar)|tumor\\s+mamario|neoplasia\\s+mamaria|Ca\\s+mama)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "prostate_cancer": {
+      "icd10_codes": ["C61X", "D075"],
+      "patterns": [
+        {
+          "name": "prostate_cancer_terms",
+          "pattern": "\\b(?:c[áa]ncer\\s+de\\s+pr[óo]stata|adenocarcinoma\\s+prost[áa]tico|Ca\\s+pr[óo]stata|neoplasia\\s+prost[áa]tica)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "lung_cancer": {
+      "icd10_codes": ["C340", "C341", "C342", "C343", "C348", "C349"],
+      "patterns": [
+        {
+          "name": "lung_cancer_terms",
+          "pattern": "\\b(?:c[áa]ncer\\s+(?:de\\s+)?pulm[óo]n|carcinoma\\s+broncopulmonar|NSCLC|SCLC|adenocarcinoma\\s+pulmonar|Ca\\s+pulm[óo]n)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "colorectal_cancer": {
+      "icd10_codes": ["C180", "C182", "C183", "C184", "C185", "C186", "C187", "C188", "C189", "C19X", "C20X"],
+      "patterns": [
+        {
+          "name": "colorectal_cancer_terms",
+          "pattern": "\\b(?:c[áa]ncer\\s+color?rectal|carcinoma\\s+de\\s+colon|Ca\\s+colon|neoplasia\\s+(?:de\\s+)?recto|CCR)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "hematologic_malignancies": {
+      "icd10_codes": ["C910", "C920", "C924", "C925", "C930", "C940", "C942", "C810", "C811", "C812", "C813", "C817", "C819", "C820", "C821", "C822", "C827", "C829", "C830", "C831", "C832", "C833", "C835", "C837", "C838", "C839", "C840", "C844", "C845", "C851", "C859", "C880", "C902", "C903"],
+      "patterns": [
+        {
+          "name": "hematologic_cancer_terms",
+          "pattern": "\\b(?:leucemia|linfoma|mieloma\\s+m[úu]ltiple|LLA|LMA|LMC|LLC|Hodgkin|no\\s+Hodgkin)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    }
+  },
+  "specific_medications": {
+    "chemotherapy": {
+      "patterns": [
+        {
+          "name": "alkylating_agents",
+          "pattern": "\\b(?:ciclofosfamida|ifosfamida|melfalán|busulfán|carmustina|lomustina|temozolomida)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "alkylating"
+        },
+        {
+          "name": "antimetabolites",
+          "pattern": "\\b(?:metotrexato|MTX|5-?FU|fluorouracilo|capecitabina|gemcitabina|citarabina|Ara-?C|pemetrexed)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "antimetabolite"
+        },
+        {
+          "name": "anthracyclines",
+          "pattern": "\\b(?:doxorrubicina|adriamicina|epirrubicina|daunorrubicina|idarrubicina)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "anthracycline"
+        },
+        {
+          "name": "taxanes",
+          "pattern": "\\b(?:paclitaxel|docetaxel|taxol|taxotere|cabazitaxel)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "taxane"
+        },
+        {
+          "name": "platinum_compounds",
+          "pattern": "\\b(?:cisplatino|carboplatino|oxaliplatino|CDDP)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "platinum"
+        },
+        {
+          "name": "vinca_alkaloids",
+          "pattern": "\\b(?:vincristina|vinblastina|vinorelbina|VCR)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "vinca_alkaloid"
+        }
+      ]
+    },
+    "targeted_therapy": {
+      "patterns": [
+        {
+          "name": "monoclonal_antibodies",
+          "pattern": "\\b(?:trastuzumab|herceptin|rituximab|bevacizumab|avastin|cetuximab|pembrolizumab|keytruda|nivolumab|opdivo)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "monoclonal_antibody"
+        },
+        {
+          "name": "tyrosine_kinase_inhibitors",
+          "pattern": "\\b(?:imatinib|gleevec|erlotinib|gefitinib|sorafenib|sunitinib|lapatinib|dasatinib|nilotinib)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "TKI"
+        }
+      ]
+    },
+    "hormonal_therapy": {
+      "patterns": [
+        {
+          "name": "breast_cancer_hormonal",
+          "pattern": "\\b(?:tamoxifeno|anastrozol|letrozol|exemestano|fulvestrant)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "hormonal"
+        },
+        {
+          "name": "prostate_cancer_hormonal",
+          "pattern": "\\b(?:leuprolida|goserelina|bicalutamida|flutamida|enzalutamida|abiraterona)\\b",
+          "flags": ["IGNORECASE"],
+          "category": "hormonal"
+        }
+      ]
+    },
+    "supportive_medications": {
+      "patterns": [
+        {
+          "name": "antiemetics",
+          "pattern": "\\b(?:ondansetr[óo]n|metoclopramida|dexametasona|aprepitant)\\b",
+          "flags": ["IGNORECASE"],
+          "indication": "nausea_vomiting"
+        },
+        {
+          "name": "growth_factors",
+          "pattern": "\\b(?:filgrastim|pegfilgrastim|G-?CSF|eritropoyetina|EPO)\\b",
+          "flags": ["IGNORECASE"],
+          "indication": "bone_marrow_support"
+        }
+      ]
+    }
+  },
+  "specific_labs": {
+    "tumor_markers": {
+      "patterns": [
+        {
+          "name": "psa",
+          "pattern": "\\b(?:PSA|ant[íi]geno\\s+prost[áa]tico\\s+espec[íi]fico)\\b",
+          "flags": ["IGNORECASE"],
+          "cancer_type": "prostate",
+          "loinc": "2857-1"
+        },
+        {
+          "name": "cea",
+          "pattern": "\\b(?:CEA|ant[íi]geno\\s+carcinoembrionario)\\b",
+          "flags": ["IGNORECASE"],
+          "cancer_type": "colorectal",
+          "loinc": "2039-6"
+        },
+        {
+          "name": "ca125",
+          "pattern": "\\b(?:CA[\\s-]?125)\\b",
+          "flags": ["IGNORECASE"],
+          "cancer_type": "ovarian",
+          "loinc": "10334-1"
+        },
+        {
+          "name": "ca199",
+          "pattern": "\\b(?:CA[\\s-]?19[\\s-]?9)\\b",
+          "flags": ["IGNORECASE"],
+          "cancer_type": "pancreatic",
+          "loinc": "24108-3"
+        },
+        {
+          "name": "ca153",
+          "pattern": "\\b(?:CA[\\s-]?15[\\s-]?3)\\b",
+          "flags": ["IGNORECASE"],
+          "cancer_type": "breast",
+          "loinc": "6875-9"
+        },
+        {
+          "name": "afp",
+          "pattern": "\\b(?:AFP|alfafetoprote[íi]na)\\b",
+          "flags": ["IGNORECASE"],
+          "cancer_type": "liver",
+          "loinc": "1834-1"
+        }
+      ]
+    }
+  },
+  "staging_patterns": {
+    "tnm_staging": {
+      "patterns": [
+        {
+          "name": "tnm_complete",
+          "pattern": "\\b(?P<t>T[0-4][abc]?)\\s*(?P<n>N[0-3][abc]?)\\s*(?P<m>M[01][abc]?)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "t_stage": "t",
+            "n_stage": "n",
+            "m_stage": "m"
+          }
+        },
+        {
+          "name": "clinical_stage",
+          "pattern": "\\b(?:estadio|etapa)\\s+(?P<stage>I{1,3}|IV|[1-4][AB]?)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "stage": "stage"
+          }
+        }
+      ]
+    },
+    "gleason_score": {
+      "patterns": [
+        {
+          "name": "gleason",
+          "pattern": "\\b(?:Gleason|puntaje\\s+de\\s+Gleason)\\s*(?P<primary>\\d)\\s*[+]\\s*(?P<secondary>\\d)\\s*=\\s*(?P<total>\\d{1,2})\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "primary_grade": "primary",
+            "secondary_grade": "secondary",
+            "total_score": "total"
+          }
+        }
+      ]
+    }
+  },
+  "treatment_protocols": {
+    "chemotherapy_regimens": {
+      "patterns": [
+        {
+          "name": "breast_protocols",
+          "pattern": "\\b(?:AC|TAC|FEC|CMF|AC-?T|FAC)\\b",
+          "description": "Common breast cancer protocols"
+        },
+        {
+          "name": "colorectal_protocols",
+          "pattern": "\\b(?:FOLFOX|FOLFIRI|XELOX|CAPOX)\\b",
+          "description": "Common colorectal cancer protocols"
+        },
+        {
+          "name": "lung_protocols",
+          "pattern": "\\b(?:cisplatino[/+]gemcitabina|carboplatino[/+]paclitaxel)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    }
+  },
+  "radiation_therapy": {
+    "patterns": [
+      {
+        "name": "radiation_terms",
+        "pattern": "\\b(?:radioterapia|RT|irradiaci[óo]n|Gy|Gray|fracciones|IMRT|3D-?CRT|braquiterapia)\\b",
+        "flags": ["IGNORECASE"]
+      },
+      {
+        "name": "radiation_dose",
+        "pattern": "(?P<dose>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>Gy|cGy)(?:\\s+en\\s+(?P<fractions>\\d+)\\s+fracciones)?",
+        "flags": ["IGNORECASE"],
+        "groups": {
+          "dose": "dose",
+          "unit": "unit",
+          "fractions": "fractions"
+        }
+      }
+    ]
+  },
+  "performance_status": {
+    "patterns": [
+      {
+        "name": "ecog",
+        "pattern": "\\b(?:ECOG|performance\\s+status)\\s*(?P<score>[0-4])\\b",
+        "flags": ["IGNORECASE"],
+        "groups": {
+          "ecog_score": "score"
+        }
+      },
+      {
+        "name": "karnofsky",
+        "pattern": "\\b(?:Karnofsky|KPS)\\s*(?P<score>\\d{1,3})\\s*%?\\b",
+        "flags": ["IGNORECASE"],
+        "groups": {
+          "karnofsky_score": "score"
+        }
+      }
+    ]
+  },
+  "validation_rules": {
+    "gender_specific_cancers": {
+      "female_only": ["breast_cancer", "ovarian_cancer", "cervical_cancer", "endometrial_cancer"],
+      "male_only": ["prostate_cancer", "testicular_cancer"]
+    },
+    "marker_ranges": {
+      "psa": {
+        "normal": [0, 4],
+        "unit": "ng/mL"
+      },
+      "cea": {
+        "normal": [0, 5],
+        "unit": "ng/mL"
+      }
+    }
+  }
+}

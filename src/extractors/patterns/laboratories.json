@@ -1,0 +1,266 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Laboratory test extraction patterns for Spanish clinical texts",
+    "last_updated": "2024-01-01"
+  },
+  "patterns": {
+    "test_names": {
+      "description": "Common laboratory test names",
+      "patterns": [
+        {
+          "name": "glucose_tests",
+          "pattern": "\\b(?:glucosa|glicemia|glucemia|gluc|hemoglobina\\s+glicosil?ada|HbA1c|A1C)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["2345-7", "2339-0", "4548-4"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "lipid_panel",
+          "pattern": "\\b(?:colesterol(?:\\s+total)?|HDL|LDL|triglic[eé]ridos|perfil\\s+lip[íi]dico)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["2093-3", "2085-9", "2089-1", "2571-8"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "renal_function",
+          "pattern": "\\b(?:creatinina|urea|BUN|nitr[óo]geno\\s+ureico|TFG|filtraci[óo]n\\s+glomerular|clearance)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["2160-0", "3094-0", "3097-3", "33914-3"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "liver_function",
+          "pattern": "\\b(?:transaminasas|TGO|AST|TGP|ALT|bilirrubina|fosfatasa\\s+alcalina|GGT|gamma\\s+glutamil)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["1920-8", "1742-6", "1975-2", "6768-6", "2324-2"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "blood_count",
+          "pattern": "\\b(?:hemograma|cuadro\\s+hem[áa]tico|hemoglobina|hematocrito|leucocitos|gl[óo]bulos\\s+blancos|plaquetas|neutr[óo]filos|linfocitos|eosin[óo]filos)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["58410-2", "718-7", "4544-3", "26515-7", "26464-8", "777-3"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "electrolytes",
+          "pattern": "\\b(?:sodio|Na|potasio|K|cloro|Cl|calcio|Ca|magnesio|Mg|f[óo]sforo|P)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["2951-2", "2823-3", "2075-0", "17861-6", "2601-3", "2777-1"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "thyroid_tests",
+          "pattern": "\\b(?:TSH|T3|T4|tiroides|tirotrofina|tiroxina)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["3016-3", "3051-0", "3053-6"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "coagulation",
+          "pattern": "\\b(?:TP|TPT|INR|protrombina|tiempo\\s+parcial|coagulaci[óo]n)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["5902-2", "3173-2", "6301-6"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "infectious_markers",
+          "pattern": "\\b(?:VIH|HIV|hepatitis|HBsAg|anti-?HCV|VDRL|RPR|cultivo|hemocultivo|urocultivo)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "cardiac_markers",
+          "pattern": "\\b(?:troponina|CPK|CK-?MB|BNP|pro-?BNP|mioglobina)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["10839-9", "2157-6", "13969-1", "33762-6"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "tumor_markers",
+          "pattern": "\\b(?:PSA|CEA|CA-?125|CA-?19-?9|AFP|marcadores?\\s+tumorales?)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "test_name": 0
+          }
+        },
+        {
+          "name": "urinalysis",
+          "pattern": "\\b(?:orina|parcial\\s+de\\s+orina|uroan[áa]lisis|sedimento\\s+urinario|proteinuria|glucosuria)\\b",
+          "flags": ["IGNORECASE"],
+          "loinc_candidates": ["5811-5", "5804-0", "2888-6"],
+          "groups": {
+            "test_name": 0
+          }
+        }
+      ]
+    },
+    "values": {
+      "description": "Laboratory result value patterns",
+      "patterns": [
+        {
+          "name": "numeric_value_with_unit",
+          "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg/dL|g/dL|mmol/L|mEq/L|UI/mL|U/L|mm3|10\\^[369]/[muμ]L|%|seg|min)",
+          "flags": ["IGNORECASE"],
+          "context_window": {
+            "left": 80,
+            "right": 50
+          },
+          "groups": {
+            "value": "value",
+            "unit": "unit"
+          }
+        },
+        {
+          "name": "range_values",
+          "pattern": "(?P<min>\\d+(?:[.,]\\d+)?)\\s*[-–]\\s*(?P<max>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg/dL|g/dL|mmol/L|%)",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "min_value": "min",
+            "max_value": "max",
+            "unit": "unit"
+          }
+        },
+        {
+          "name": "comparison_values",
+          "pattern": "(?P<operator><|>|menor|mayor)\\s*(?:que|de)?\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg/dL|g/dL|mmol/L)?",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "operator": "operator",
+            "value": "value",
+            "unit": "unit"
+          }
+        },
+        {
+          "name": "qualitative_results",
+          "pattern": "\\b(?P<result>positivo|negativo|reactivo|no\\s+reactivo|normal|anormal|alterado|elevado|disminuido|aumentado|bajo|alto)\\b",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "qualitative_result": "result"
+          }
+        }
+      ]
+    },
+    "reference_ranges": {
+      "description": "Reference range patterns",
+      "patterns": [
+        {
+          "name": "reference_range_parentheses",
+          "pattern": "\\(\\s*(?:VN|VR|normal|ref\\.?)?\\s*:?\\s*(?P<min>\\d+(?:[.,]\\d+)?)\\s*[-–]\\s*(?P<max>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>[^)]+)?\\)",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "ref_min": "min",
+            "ref_max": "max",
+            "ref_unit": "unit"
+          }
+        },
+        {
+          "name": "reference_range_brackets",
+          "pattern": "\\[\\s*(?P<min>\\d+(?:[.,]\\d+)?)\\s*[-–]\\s*(?P<max>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>[^\\]]+)?\\]",
+          "flags": ["IGNORECASE"],
+          "groups": {
+            "ref_min": "min",
+            "ref_max": "max",
+            "ref_unit": "unit"
+          }
+        }
+      ]
+    },
+    "sample_types": {
+      "description": "Laboratory sample type patterns",
+      "patterns": [
+        {
+          "name": "blood_samples",
+          "pattern": "\\b(?:sangre|suero|plasma|sangre\\s+venosa|sangre\\s+arterial)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "blood"
+        },
+        {
+          "name": "urine_samples",
+          "pattern": "\\b(?:orina|muestra\\s+de\\s+orina|orina\\s+24\\s*h(?:oras)?)\\b",
+          "flags": ["IGNORECASE"],
+          "normalized": "urine"
+        },
+        {
+          "name": "other_samples",
+          "pattern": "\\b(?:LCR|l[íi]quido\\s+cefalorraqu[íi]deo|esputo|heces|materia\\s+fecal)\\b",
+          "flags": ["IGNORECASE"]
+        }
+      ]
+    },
+    "temporal_patterns": {
+      "description": "Temporal patterns for lab tests",
+      "patterns": [
+        {
+          "name": "sample_collection",
+          "pattern": "(?:toma\\s+de\\s+)?muestra\\s+(?:tomada|recolectada|obtenida)\\s+(?:el|en)?",
+          "flags": ["IGNORECASE"],
+          "event_type": "sample_collection"
+        },
+        {
+          "name": "result_reported",
+          "pattern": "(?:resultado|reporte|informe)\\s+(?:del?|reportado|informado)\\s+(?:el|en)?",
+          "flags": ["IGNORECASE"],
+          "event_type": "result_reported"
+        },
+        {
+          "name": "lab_order",
+          "pattern": "(?:solicitar|ordenar|pedir)\\s+(?:ex[áa]menes?|laboratorios?|pruebas?)",
+          "flags": ["IGNORECASE"],
+          "event_type": "lab_order"
+        }
+      ]
+    },
+    "combined_patterns": {
+      "description": "Patterns that capture complete lab results",
+      "patterns": [
+        {
+          "name": "complete_lab_result",
+          "pattern": "(?P<test>\\w+(?:\\s+\\w+)?)\\s*:?\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg/dL|g/dL|mmol/L|%|U/L)",
+          "flags": ["IGNORECASE"],
+          "confidence": 0.9,
+          "context_window": {
+            "left": 50,
+            "right": 80
+          }
+        }
+      ]
+    }
+  },
+  "exclusion_patterns": {
+    "description": "Patterns to exclude false positives",
+    "patterns": [
+      "solicitar\\s+para",
+      "pendiente",
+      "no\\s+se\\s+realiz[óo]",
+      "muestra\\s+insuficiente",
+      "hemolizada"
+    ]
+  },
+  "context_keywords": {
+    "description": "Keywords that indicate laboratory context",
+    "before": ["laboratorio", "examen", "resultado", "reporte", "valor", "nivel"],
+    "after": ["normal", "elevado", "disminuido", "alterado", "dentro de", "fuera de"]
+  }
+}

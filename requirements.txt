@@ -1,0 +1,46 @@
+# Core dependencies
+pydantic
+python-dateutil
+typing-extensions
+
+# NLP and Machine Learning
+transformers
+torch
+spacy
+regex
+sentencepiece
+
+# Fuzzy Matching
+rapidfuzz
+python-Levenshtein
+
+# Medical Catalogs and Data Processing
+pandas
+pyarrow
+openpyxl
+
+# Utilities
+python-dotenv
+click
+tqdm
+colorama
+
+# Testing
+pytest
+pytest-cov
+pytest-asyncio
+pytest-mock
+
+# Development
+jupyter
+notebook
+ipykernel
+black
+mypy
+pylint
+pre-commit
+
+# Documentation
+sphinx
+sphinx-rtd-theme
+myst-parser

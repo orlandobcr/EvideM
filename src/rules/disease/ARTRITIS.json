@@ -1,0 +1,28 @@
+{
+  "patterns": {
+    "rheumatology": {
+      "patterns": [
+        {
+          "name": "factor_reumatoide",
+          "pattern": "(factor\\s+reumatoide|\\bfr\\b).*?(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>iu\\s*/\\s*l)",
+          "flags": ["IGNORECASE"],
+          "groups": {"test_name": 0, "value": "value", "unit": "unit"},
+          "metadata": {"test_norm": "factor reumatoide"}
+        },
+        {
+          "name": "anti_ccp",
+          "pattern": "anti\\s*-?ccp.*?(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>u\\s*/\\s*ml)",
+          "flags": ["IGNORECASE"],
+          "groups": {"test_name": 0, "value": "value", "unit": "unit"},
+          "metadata": {"test_norm": "anti-ccp"}
+        },
+        {
+          "name": "das28",
+          "pattern": "\\bdas[- ]?28\\b.*?(?P<value>\\d+(?:[.,]\\d+)?)",
+          "flags": ["IGNORECASE"],
+          "groups": {"score": "value"}
+        }
+      ]
+    }
+  }
+}

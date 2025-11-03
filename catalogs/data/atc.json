@@ -1,0 +1,68 @@
+{
+  "metotrexato": { "atc": "L01BA01", "aliases": ["metotrexate", "mtx"] },
+  "ibuprofeno": { "atc": "M01AE01", "aliases": ["ibuprofen"] },
+  "paracetamol": { "atc": "N02BE01", "aliases": ["acetaminofén", "acetaminofen", "acetaminophen", "apap"] },
+  "amlodipina": { "atc": "C08CA01", "aliases": ["amlodipine"] },
+
+  "losartan": { "atc": "C09CA01", "aliases": ["losartán"] },
+  "enalapril": { "atc": "C09AA02", "aliases": [] },
+  "lisinopril": { "atc": "C09AA03", "aliases": [] },
+  "valsartan": { "atc": "C09CA03", "aliases": ["valsartán"] },
+  "furosemida": { "atc": "C03CA01", "aliases": ["furosemide"] },
+  "hidroclorotiazida": { "atc": "C03AA03", "aliases": ["hydrochlorothiazide", "hctz"] },
+  "espironolactona": { "atc": "C03DA01", "aliases": ["spironolactone"] },
+  "carvedilol": { "atc": "C07AG02", "aliases": [] },
+  "metoprolol": { "atc": "C07AB02", "aliases": [] },
+  "propranolol": { "atc": "C07AA05", "aliases": [] },
+
+  "atorvastatina": { "atc": "C10AA05", "aliases": ["atorvastatin"] },
+  "simvastatina": { "atc": "C10AA01", "aliases": ["simvastatin"] },
+  "rosuvastatina": { "atc": "C10AA07", "aliases": ["rosuvastatin"] },
+
+  "warfarina": { "atc": "B01AA03", "aliases": ["warfarin"] },
+  "acenocumarol": { "atc": "B01AA07", "aliases": ["acenocoumarol"] },
+  "clopidogrel": { "atc": "B01AC04", "aliases": [] },
+  "ácido acetilsalicílico": { "atc": "B01AC06", "aliases": ["aas", "aspirina", "aspirin"] },
+
+  "enoxaparina": { "atc": "B01AB05", "aliases": ["enoxaparin"] },
+  "heparina": { "atc": "B01AB01", "aliases": ["heparin"] },
+
+  "omeprazol": { "atc": "A02BC01", "aliases": ["omeprazole"] },
+  "pantoprazol": { "atc": "A02BC02", "aliases": ["pantoprazole"] },
+  "esomeprazol": { "atc": "A02BC05", "aliases": ["esomeprazole"] },
+
+  "amoxicilina": { "atc": "J01CA04", "aliases": ["amoxicillin"] },
+  "amoxicilina/ácido clavulánico": { "atc": "J01CR02", "aliases": ["amoxicillin clavulanate", "amoxiclav", "amoxicilina con clavulanato"] },
+  "ceftriaxona": { "atc": "J01DD04", "aliases": ["ceftriaxone"] },
+  "ciprofloxacina": { "atc": "J01MA02", "aliases": ["ciprofloxacin"] },
+  "azitromicina": { "atc": "J01FA10", "aliases": ["azithromycin"] },
+  "levofloxacino": { "atc": "J01MA12", "aliases": ["levofloxacin"] },
+  "gentamicina": { "atc": "J01GB03", "aliases": ["gentamicin"] },
+
+  "insulina glargina": { "atc": "A10AE04", "aliases": ["glargine"] },
+  "insulina nph": { "atc": "A10AC01", "aliases": ["nph"] },
+  "metformina": { "atc": "A10BA02", "aliases": ["metformin"] },
+  "glibenclamida": { "atc": "A10BB01", "aliases": ["glyburide"] },
+  "sitagliptina": { "atc": "A10BH01", "aliases": ["sitagliptin"] },
+  "empagliflozina": { "atc": "A10BK03", "aliases": ["empagliflozin"] },
+  "dapagliflozina": { "atc": "A10BK01", "aliases": ["dapagliflozin"] },
+
+  "salbutamol": { "atc": "R03AC02", "aliases": ["albuterol"] },
+  "beclometasona": { "atc": "R03BA01", "aliases": ["beclomethasone"] },
+  "budesonida": { "atc": "R03BA02", "aliases": ["budesonide"] },
+  "formoterol": { "atc": "R03AC13", "aliases": [] },
+  "salmeterol": { "atc": "R03AC12", "aliases": [] },
+
+  "levotiroxina": { "atc": "H03AA01", "aliases": ["levothyroxine"] },
+  "valproato": { "atc": "N03AG01", "aliases": ["valproic acid", "ácido valproico"] },
+  "carbamazepina": { "atc": "N03AF01", "aliases": ["carbamazepine"] },
+  "levetiracetam": { "atc": "N03AX14", "aliases": ["levetiracetam"] },
+  "sertralina": { "atc": "N06AB06", "aliases": ["sertraline"] },
+  "fluoxetina": { "atc": "N06AB03", "aliases": ["fluoxetine"] },
+  "risperidona": { "atc": "N05AX08", "aliases": ["risperidone"] },
+
+  "tramadol": { "atc": "N02AX02", "aliases": [] },
+  "morfina": { "atc": "N02AA01", "aliases": ["morphine"] },
+  "ketorolaco": { "atc": "M01AB15", "aliases": ["ketorolac"] },
+  "diclofenaco": { "atc": "M01AB05", "aliases": ["diclofenac"] }
+}

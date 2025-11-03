@@ -1,0 +1,24 @@
+{
+  "patterns": {
+    "test_names": {
+      "patterns": [
+        { "name": "a1c_aliases", "pattern": "\\b(hba1c|hemoglobina\\s+glicosilada|hemoglobina\\s+glicada|a1c)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["4548-4"]} },
+        { "name": "glucose_aliases", "pattern": "\\b(glucosa|glucemia|glucose)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["2345-7", "2339-0"]} },
+        { "name": "ldl_aliases", "pattern": "\\b(ldl|colesterol\\s+ldl)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["2089-1"]} },
+        { "name": "hdl_aliases", "pattern": "\\b(hdl|colesterol\\s+hdl)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["2085-9"]} },
+        { "name": "chol_total_aliases", "pattern": "\\b(colesterol(?:\\s+total)?)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["2093-3"]} },
+        { "name": "triglycerides_aliases", "pattern": "\\b(triglic[eé]ridos)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0}, "metadata": {"loinc_candidates": ["2571-8"]} },
+        { "name": "blood_pressure", "pattern": "\\b(presion|presi[óo]n)\\s+(arterial|sanguinea)\\b", "flags": ["IGNORECASE"], "groups": {"test_name": 0} }
+      ]
+    },
+    "values": {
+      "patterns": [
+        { "name": "numeric_with_unit_extended", "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*(?P<unit>mg\\s*/\\s*dl|mmol\\s*/\\s*l|%|mmhg)", "flags": ["IGNORECASE"], "groups": {"value": "value", "unit": "unit"} },
+        { "name": "bp_pair", "pattern": "(?P<sbp>\\d{2,3})\\s*/\\s*(?P<dbp>\\d{2,3})\\s*mmhg", "flags": ["IGNORECASE"], "groups": {"systolic": "sbp", "diastolic": "dbp", "unit": 0} }
+      ]
+    }
+  },
+  "exclusion_patterns": {
+    "patterns": ["pendiente", "no\\s+se\\s+realiz[óo]"]
+  }
+}

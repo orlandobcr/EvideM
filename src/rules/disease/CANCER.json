@@ -1,0 +1,26 @@
+{
+  "patterns": {
+    "oncology": {
+      "patterns": [
+        {
+          "name": "tnm",
+          "pattern": "\\btnm\\b\\s*(?P<tnm>t\\d+[abc]?n\\d+[abc]?m[01x])",
+          "flags": ["IGNORECASE"],
+          "groups": {"tnm": "tnm"}
+        },
+        {
+          "name": "estadio",
+          "pattern": "estad[íi]o\\s*(?P<stage>(?:i{1,4}|v|[1-4]))",
+          "flags": ["IGNORECASE"],
+          "groups": {"stage": "stage"}
+        },
+        {
+          "name": "biopsia_result",
+          "pattern": "biopsi[ao].{0,40}(?P<result>maligno|benigno|adenocarcinoma|carcinoma|in\\s*situ)",
+          "flags": ["IGNORECASE"],
+          "groups": {"biopsy_result": "result"}
+        }
+      ]
+    }
+  }
+}
